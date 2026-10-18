@@ -1,0 +1,73 @@
+{# The FM Fact Label panel beside the UVL one (hubfile.workbench.side_panel). #}
+<div class="col-lg-5 col-12 workbench-factlabel-row" data-panel-col="factlabel">
+    <div class="card panel-section" data-panel-key="factlabel">
+        <div class="card-header py-2 px-3 panel-header">
+            <div class="d-flex align-items-center gap-2 min-w-0">
+                <button type="button"
+                        class="btn btn-sm btn-icon btn-light panel-toggle"
+                        data-panel-target="factlabel"
+                        data-bs-toggle="tooltip"
+                        title="Collapse / expand">
+                    <i class="ki-duotone ki-down fs-3 panel-toggle-icon"></i>
+                </button>
+                <img src="{{ url_for('static', filename='media/logos/factlabel_logo.svg') }}"
+                     alt="FM Fact Label" class="panel-header-logo" height="30" width="auto" />
+            </div>
+            <div class="d-flex align-items-center gap-2 panel-header-actions flex-wrap">
+                <div class="dropdown">
+                    <button type="button"
+                            class="btn btn-sm btn-icon btn-light"
+                            data-bs-toggle="dropdown"
+                            data-bs-auto-close="outside"
+                            title="Display options">
+                        <i class="ki-duotone ki-setting-2 fs-3">
+                            <span class="path1"></span><span class="path2"></span>
+                        </i>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end p-3" style="min-width: 220px;">
+                        <div class="form-check form-check-sm mb-2">
+                            <input class="form-check-input" type="checkbox" id="collapseZeroValues" checked>
+                            <label class="form-check-label small" for="collapseZeroValues">Collapse zero values</label>
+                        </div>
+                        <div class="form-check form-check-sm">
+                            <input class="form-check-input" type="checkbox" id="collapseSubProperties" checked>
+                            <label class="form-check-label small" for="collapseSubProperties">Collapse sub-properties</label>
+                        </div>
+                    </div>
+                </div>
+                <button type="button"
+                        id="workbench-factlabel-download"
+                        class="btn btn-sm btn-icon btn-light"
+                        data-bs-toggle="tooltip" title="Download SVG">
+                    <i class="ki-duotone ki-file-down fs-3">
+                        <span class="path1"></span><span class="path2"></span>
+                    </i>
+                </button>
+                <a href="{% if selected_file %}{{ factlabel_url(selected_file) }}{% else %}#{% endif %}"
+                   id="workbench-factlabel-external"
+                   data-workbench-href="factlabel_external_url"
+                   target="_blank" rel="noopener"
+                   class="btn btn-sm btn-light d-inline-flex align-items-center"
+                   data-bs-toggle="tooltip" title="Open FactLabel in new tab">
+                    <span class="me-2 small">Open with</span>
+                    <img src="{{ url_for('static', filename='media/logos/factlabel_logo.svg') }}"
+                         alt="FM Fact Label" style="height: 14px; width: auto;" />
+                </a>
+            </div>
+        </div>
+        <div class="card-body panel-body">
+            <div id="FMFactLabelWrapper" class="w-100 position-relative">
+                <svg id="FMFactLabelChart" class="chart w-100" preserveAspectRatio="xMinYMin meet"></svg>
+                <div id="factLabelSkeleton" class="factlabel-skeleton {% if not selected_file %}d-none{% endif %}">
+                    <span class="skeleton skeleton-line xl mb-3" style="width: 50%;"></span>
+                    <span class="skeleton skeleton-line" style="width: 80%;"></span>
+                    <span class="skeleton skeleton-line" style="width: 65%;"></span>
+                    <span class="skeleton skeleton-block mt-3" style="height: 140px;"></span>
+                    <span class="skeleton skeleton-line mt-3" style="width: 70%;"></span>
+                    <span class="skeleton skeleton-line" style="width: 55%;"></span>
+                    <span class="skeleton skeleton-block mt-3" style="height: 100px;"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
