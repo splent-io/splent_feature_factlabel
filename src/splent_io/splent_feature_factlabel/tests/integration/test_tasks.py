@@ -98,3 +98,32 @@ def test_commands_report_and_generate(
     assert "Computed 1 FactLabels" in result.output, result.output
     assert "No pending FactLabels" in runner.invoke(pending).output
     assert "Metrics rows total:       1" in runner.invoke(metrics_status).output
+
+
+def test_a_label_another_run_wrote_meanwhile_is_updated_not_duplicated(
+    clean_database, storage, make_user, make_dataset, make_hubfile, monkeypatch
+):
+    """The seeder and the task a new hubfile dispatches computed the same label
+    at once: both found no row, both inserted, and the second failed."""
+    from splent_io.splent_feature_factlabel import tasks
+
+    hubfile = make_hubfile(make_dataset(make_user()), name="pizza.uvl", content=PIZZA)
+    assert db.session.get(FactLabel, hubfile.id) is not None  # the other run's row
+
+    real_get = db.session.get
+    misses = []
+
+    def get_missing_once(model, key, *args, **kwargs):
+        if model is FactLabel and not misses:
+            misses.append(key)
+            return None  # as it looked before the other run committed
+        return real_get(model, key, *args, **kwargs)
+
+    monkeypatch.setattr(db.session, "get", get_missing_once)
+    tasks._store(hubfile.id, '{"from": "the second run"}')
+    monkeypatch.undo()
+
+    assert misses == [hubfile.id]
+    assert db.session.get(FactLabel, hubfile.id).factlabel_json == (
+        '{"from": "the second run"}'
+    )

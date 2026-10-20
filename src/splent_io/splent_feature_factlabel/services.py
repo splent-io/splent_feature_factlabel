@@ -1,5 +1,6 @@
 import json
 import logging
+import threading
 from typing import Any
 
 from bs4 import BeautifulSoup
@@ -14,6 +15,12 @@ logger = logging.getLogger(__name__)
 # flamapy 2.5.0 crashes classifying top-level negations like `!(A & B)`; patch it
 # before any characterization runs (the web app and any worker import this).
 _flamapy_patches.apply()
+
+# The characterization builds BDDs with CUDD, whose manager the process
+# shares: two threads at once mix nodes of different managers and fail with
+# "u.manager != self.manager". Background tasks run in threads (hubfile's
+# run_task), so the computation goes one at a time.
+_ANALYSIS_LOCK = threading.Lock()
 
 
 class FactlabelNotReady(Exception):
@@ -61,9 +68,10 @@ class FactlabelService:
         dataset_metadata = hubfile.get_dataset().get_zenodo_metadata()
         logger.info(f"dataset_metadata: {dataset_metadata}")
 
-        characterization = FMCharacterization.from_path(
-            hubfile.get_path(), light_fact_label=light_fact_label
-        )
+        with _ANALYSIS_LOCK:
+            characterization = FMCharacterization.from_path(
+                hubfile.get_path(), light_fact_label=light_fact_label
+            )
         characterization.metadata.name = hubfile.name
 
         # Flatten the HTML description into a single clean line.

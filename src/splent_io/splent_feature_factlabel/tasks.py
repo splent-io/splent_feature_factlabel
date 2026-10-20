@@ -3,6 +3,8 @@
 import json
 import logging
 
+from sqlalchemy.exc import IntegrityError
+
 from splent_framework.db import db
 
 from splent_io.splent_feature_factlabel.models import FactLabel
@@ -12,6 +14,27 @@ from splent_io.splent_feature_hubfile.models import Hubfile
 logger = logging.getLogger(__name__)
 
 FACTLABELS_TASK = "splent_io.splent_feature_factlabel.tasks.compute_factlabels"
+
+
+def _store(hubfile_id: int, factlabel_json: str):
+    """Insert or update the fact label of a hubfile.
+
+    Two runs can compute the same label at once (the seeder and the task a
+    new hubfile dispatches): both find no row and both insert, and the second
+    hits the primary key. The loser updates the row the winner wrote.
+    """
+    factlabel = db.session.get(FactLabel, hubfile_id)
+    if factlabel is not None:
+        factlabel.factlabel_json = factlabel_json
+        db.session.commit()
+        return
+    db.session.add(FactLabel(hubfile_id=hubfile_id, factlabel_json=factlabel_json))
+    try:
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        db.session.get(FactLabel, hubfile_id).factlabel_json = factlabel_json
+        db.session.commit()
 
 
 def compute_factlabel(hubfile_id: int, light_fact_label: bool = False):
@@ -32,13 +55,7 @@ def compute_factlabel(hubfile_id: int, light_fact_label: bool = False):
         content = FactlabelService().get_characterization(
             hubfile, light_fact_label=light_fact_label
         )
-        factlabel = db.session.get(FactLabel, hubfile_id) or FactLabel(
-            hubfile_id=hubfile_id
-        )
-        factlabel.factlabel_json = json.dumps(content)
-
-        db.session.add(factlabel)
-        db.session.commit()
+        _store(hubfile_id, json.dumps(content))
         logger.info(
             f"[FACTLABEL] FactLabel computed and stored for Hubfile {hubfile_id}"
         )
