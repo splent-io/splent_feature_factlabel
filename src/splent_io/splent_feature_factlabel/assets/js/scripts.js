@@ -788,29 +788,44 @@ document.addEventListener("DOMContentLoaded", function () {
    });
  });
  
+ // An element holding this text, as text.
+ function metricModalElement(tag, text) {
+   const node = document.createElement(tag);
+   node.textContent = text;
+   return node;
+ }
+
+ // The value of a metric is what the uploaded model holds, the names of its
+ // features among them, so the modal is built from elements and text and
+ // never from markup.
  function showMetricModal(metric) {
    const modalTitle = document.getElementById("metricModalLabel");
    const modalBody = document.querySelector("#metricModal .modal-body");
- 
-   modalTitle.innerHTML = `<b>${metric.name} </b><br><small>${metric.description}</small>`;
- 
+
+   modalTitle.replaceChildren(
+     metricModalElement("b", `${metric.name} `),
+     document.createElement("br"),
+     metricModalElement("small", metric.description)
+   );
+
    if (metric.stats) {
-     modalBody.innerHTML = `
-       <p><strong>Mean:</strong> ${
-         metric.stats.mean !== null ? metric.stats.mean : "N/A"
-       }</p>
-       <p><strong>Median:</strong> ${
-         metric.stats.median !== null ? metric.stats.median : "N/A"
-       }</p>
-       <p><strong>Min:</strong> ${
-         metric.stats.min !== null ? metric.stats.min : "N/A"
-       }</p>
-       <p><strong>Max:</strong> ${
-         metric.stats.max !== null ? metric.stats.max : "N/A"
-       }</p>
-     `;
+     modalBody.replaceChildren(
+       ...[
+         ["Mean", metric.stats.mean],
+         ["Median", metric.stats.median],
+         ["Min", metric.stats.min],
+         ["Max", metric.stats.max],
+       ].map(([label, value]) => {
+         const line = document.createElement("p");
+         line.append(
+           metricModalElement("strong", `${label}:`),
+           ` ${value !== null ? value : "N/A"}`
+         );
+         return line;
+       })
+     );
    } else {
-     modalBody.innerHTML = metric.value.join(", ");
+     modalBody.textContent = metric.value.join(", ");
    }
    const metricModal = new bootstrap.Modal(
      document.getElementById("metricModal")
