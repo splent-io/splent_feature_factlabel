@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_factlabel"
-version = "0.0.1"
+version = "0.1.0"
 readme = "README.md"
 requires-python = ">=3.13"
 
@@ -25,9 +25,10 @@ exclude = ["*.tests", "*.tests.*"]
 cli_version = "1.25.1"
 
 # ── Feature Contract (auto-generated) ────────────────────────────────────────
-# Do not edit manually — re-run `splent feature:contract --write` to refresh.
-# Preserved across refreshes: description, category, tags, env,
-# requires.features_manual (dependencies invisible to static analysis)
+# Run `splent feature:contract --write` to refresh it from the source.
+# A refresh keeps description, category, tags, env,
+# requires.features_manual (dependencies invisible to static analysis),
+# requires.features_optional (what the scan infers is added to it)
 # and provides.routes_manual (routes built from configuration at
 # registration time, which have no literal path to find in source).
 [tool.splent.contract]
@@ -45,8 +46,15 @@ signals    = []
 translations = []
 docker     = []
 
+[tool.splent.contract.provides.commands_help]
+generate = { usage = "[OPTIONS]", help = "Generate FactLabels for hubfiles. By default, only missing ones. Use --force to regenerate all." }
+metrics-backfill = { usage = "[OPTIONS]", help = "Extract hubfile_metrics from existing Hubfile.factlabel_json payloads. By default, only processes hubfiles missing a row or with stale extractor_version. Use --force to re-process every hubfile with a fact label." }
+metrics-status = { usage = "", help = "Show how many hubfiles have extracted metrics vs. pending vs. errored." }
+pending = { usage = "", help = "Show how many hubfiles are missing FactLabels." }
+
 [tool.splent.contract.requires]
-features = ["auth", "dataset", "hubfile"]
+features = ["hubfile"]
+features_optional = ["dataset"]
 env_vars = []
 signals  = ["hubfile-created"]
 
