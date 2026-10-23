@@ -4,11 +4,12 @@
         <div class="card-header py-2 px-3 panel-header">
             <div class="d-flex align-items-center gap-2 min-w-0">
                 <button type="button"
-                        class="btn btn-sm btn-icon btn-light panel-toggle"
+                        class="btn btn-sm btn-light panel-toggle"
                         data-panel-target="factlabel"
                         data-bs-toggle="tooltip"
-                        title="Collapse / expand">
-                    <i class="ki-duotone ki-down fs-3 panel-toggle-icon"></i>
+                        title="Collapse / expand"
+                        aria-label="Collapse / expand">
+                    <i data-feather="chevron-down" class="panel-toggle-icon"></i>
                 </button>
                 <img src="{{ url_for('factlabel.assets', subfolder='vendor', filename='fmfactlabel/factlabel_logo.svg') }}"
                      alt="FM Fact Label" class="panel-header-logo" height="30" width="auto" />
@@ -16,20 +17,20 @@
             <div class="d-flex align-items-center gap-2 panel-header-actions flex-wrap">
                 <div class="dropdown">
                     <button type="button"
-                            class="btn btn-sm btn-icon btn-light"
+                            class="btn btn-sm btn-light"
                             data-bs-toggle="dropdown"
                             data-bs-auto-close="outside"
-                            title="Display options">
-                        <i class="ki-duotone ki-setting-2 fs-3">
-                            <span class="path1"></span><span class="path2"></span>
-                        </i>
+                            aria-expanded="false"
+                            title="Display options"
+                            aria-label="Display options">
+                        <i data-feather="settings"></i>
                     </button>
                     <div class="dropdown-menu dropdown-menu-end p-3" style="min-width: 220px;">
-                        <div class="form-check form-check-sm mb-2">
+                        <div class="form-check mb-2">
                             <input class="form-check-input" type="checkbox" id="collapseZeroValues" checked>
                             <label class="form-check-label small" for="collapseZeroValues">Collapse zero values</label>
                         </div>
-                        <div class="form-check form-check-sm">
+                        <div class="form-check">
                             <input class="form-check-input" type="checkbox" id="collapseSubProperties" checked>
                             <label class="form-check-label small" for="collapseSubProperties">Collapse sub-properties</label>
                         </div>
@@ -37,11 +38,10 @@
                 </div>
                 <button type="button"
                         id="workbench-factlabel-download"
-                        class="btn btn-sm btn-icon btn-light"
-                        data-bs-toggle="tooltip" title="Download SVG">
-                    <i class="ki-duotone ki-file-down fs-3">
-                        <span class="path1"></span><span class="path2"></span>
-                    </i>
+                        class="btn btn-sm btn-light"
+                        data-bs-toggle="tooltip" title="Download SVG"
+                        aria-label="Download SVG">
+                    <i data-feather="download"></i>
                 </button>
                 <a href="{% if selected_file %}{{ factlabel_url(selected_file) }}{% else %}#{% endif %}"
                    id="workbench-factlabel-external"

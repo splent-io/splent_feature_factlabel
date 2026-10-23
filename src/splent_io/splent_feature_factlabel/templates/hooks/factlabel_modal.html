@@ -4,16 +4,12 @@
         <div class="modal-content shadow-lg rounded-2xl">
             <div class="modal-header border-0 pb-0">
                 <h5 class="fw-bold text-primary mb-0" id="metricModalLabel">Metric Details</h5>
-                <button type="button" class="btn btn-icon btn-sm btn-light" data-bs-dismiss="modal" aria-label="Close">
-                    <i class="ki-duotone ki-cross fs-2">
-                        <span class="path1"></span><span class="path2"></span>
-                    </i>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body pt-3 text-break"></div>
             <div class="modal-footer border-0 pt-0">
-                <button type="button" class="btn btn-light-primary" id="copyButton">
-                    <i class="ki-duotone ki-copy me-2"></i> Copy
+                <button type="button" class="btn btn-outline-primary" id="copyButton">
+                    <i data-feather="copy" class="me-2"></i><span data-copy-label>Copy</span>
                 </button>
             </div>
         </div>

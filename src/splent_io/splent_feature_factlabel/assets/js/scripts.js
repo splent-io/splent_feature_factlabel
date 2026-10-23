@@ -760,15 +760,15 @@ document.addEventListener("DOMContentLoaded", function () {
      navigator.clipboard.writeText(text).then(
        function () {
          const copyButton = document.getElementById("copyButton");
-         copyButton.textContent = "Copied!";
-         copyButton.classList.remove("btn-primary");
-         copyButton.classList.add("btn-success");
+         // Only the label changes, so the button keeps its icon.
+         const label = copyButton.querySelector("[data-copy-label]") || copyButton;
+         label.textContent = "Copied!";
+         copyButton.classList.replace("btn-outline-primary", "btn-success");
          copyButton.disabled = true;
  
          setTimeout(() => {
-           copyButton.textContent = "Copy";
-           copyButton.classList.remove("btn-success");
-           copyButton.classList.add("btn-primary");
+           label.textContent = "Copy";
+           copyButton.classList.replace("btn-success", "btn-outline-primary");
            copyButton.disabled = false;
          }, 2000);
        },

@@ -77,6 +77,21 @@ def test_the_panel_shows_the_feature_s_own_logo(
     assert response.mimetype == "image/svg+xml"
 
 
+def test_the_panel_s_icon_buttons_say_what_they_do(
+    test_client, make_user, make_dataset, make_hubfile
+):
+    _file(test_client, make_user, make_dataset, make_hubfile)
+
+    body = test_client.get("/doi/10.1234/test1/").data.decode()
+
+    for label in ("Collapse / expand", "Display options", "Download SVG"):
+        assert f'aria-label="{label}"' in body
+    for icon in ("chevron-down", "settings", "download", "copy"):
+        assert f'data-feather="{icon}"' in body
+    assert 'class="btn-close" data-bs-dismiss="modal" aria-label="Close"' in body
+    assert 'id="copyButton"' in body and "btn-outline-primary" in body
+
+
 def test_no_scripts_without_files(test_client, make_user, make_dataset):
     with test_client.application.app_context():
         make_dataset(make_user())
