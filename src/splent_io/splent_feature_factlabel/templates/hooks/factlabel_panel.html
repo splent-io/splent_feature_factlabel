@@ -10,7 +10,7 @@
                         title="Collapse / expand">
                     <i class="ki-duotone ki-down fs-3 panel-toggle-icon"></i>
                 </button>
-                <img src="{{ url_for('static', filename='media/logos/factlabel_logo.svg') }}"
+                <img src="{{ url_for('factlabel.assets', subfolder='vendor', filename='fmfactlabel/factlabel_logo.svg') }}"
                      alt="FM Fact Label" class="panel-header-logo" height="30" width="auto" />
             </div>
             <div class="d-flex align-items-center gap-2 panel-header-actions flex-wrap">
@@ -50,7 +50,7 @@
                    class="btn btn-sm btn-light d-inline-flex align-items-center"
                    data-bs-toggle="tooltip" title="Open FactLabel in new tab">
                     <span class="me-2 small">Open with</span>
-                    <img src="{{ url_for('static', filename='media/logos/factlabel_logo.svg') }}"
+                    <img src="{{ url_for('factlabel.assets', subfolder='vendor', filename='fmfactlabel/factlabel_logo.svg') }}"
                          alt="FM Fact Label" style="height: 14px; width: auto;" />
                 </a>
             </div>

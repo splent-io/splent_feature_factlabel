@@ -62,6 +62,21 @@ def test_the_workbench_shows_the_panel(
     )
 
 
+def test_the_panel_shows_the_feature_s_own_logo(
+    test_client, make_user, make_dataset, make_hubfile
+):
+    _file(test_client, make_user, make_dataset, make_hubfile)
+    logo = "/factlabel/vendor/fmfactlabel/factlabel_logo.svg"
+
+    body = test_client.get("/doi/10.1234/test1/").data.decode()
+    response = test_client.get(logo)
+
+    assert body.count(f'src="{logo}') == 2  # the header and "Open with"
+    assert "media/logos/factlabel_logo.svg" not in body
+    assert response.status_code == 200
+    assert response.mimetype == "image/svg+xml"
+
+
 def test_no_scripts_without_files(test_client, make_user, make_dataset):
     with test_client.application.app_context():
         make_dataset(make_user())
