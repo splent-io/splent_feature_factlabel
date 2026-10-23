@@ -1,0 +1,19 @@
+FM Fact Label logo
+
+factlabel_logo.svg is the logo of FM Fact Label, the tool whose fmfactlabel
+package computes and draws the label this feature shows:
+
+  https://fmfactlabel.github.io/
+  https://github.com/fmfactlabel/fm_characterization
+
+It is the mark of the FM Fact Label authors (José Miguel Horcas, José A.
+Galindo, Ángela Pérez de Guzmán de Miguel, Mónica Pinto, Lidia Fuentes and
+David Benavides), and the panel shows it to credit their tool, not as a
+drawing of this feature. The file carries no licence of its own; the
+fmfactlabel package is distributed under GPL-3.0-or-later, as this feature
+is.
+
+It is the file uvlhub has served since September 2025 from
+app/static/media/logos/factlabel_logo.svg, with one change: the colour
+profile Inkscape had linked from a local Windows path is gone. Nothing in
+the drawing used it and no viewer could load it.

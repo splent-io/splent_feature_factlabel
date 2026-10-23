@@ -9,6 +9,9 @@
 recursive-include src/splent_io/splent_feature_factlabel/assets *.css *.js *.map *.json
 recursive-include src/splent_io/splent_feature_factlabel/assets *.svg *.png *.jpg *.jpeg *.gif *.webp *.ico
 recursive-include src/splent_io/splent_feature_factlabel/assets *.woff *.woff2 *.ttf *.eot
+# What travels with each vendored file: the NOTICE of FM Fact Label's logo,
+# whose name has no extension the patterns above would match.
+recursive-include src/splent_io/splent_feature_factlabel/assets/vendor LICENSE* NOTICE*
 
 # Build inputs, never shipped.
 prune src/splent_io/splent_feature_factlabel/assets/node_modules

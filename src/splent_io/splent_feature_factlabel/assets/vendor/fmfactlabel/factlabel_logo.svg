@@ -11,12 +11,7 @@
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
   <defs
-     id="defs1">
-    <color-profile
-       name="MSI-Modern-MD342CQP-Color-Profile-D6500"
-       xlink:href="../../../WINDOWS/system32/spool/drivers/color/MSI%20Modern%20MD342CQP.icm"
-       id="color-profile1" />
-  </defs>
+     id="defs1" />
   <g
      id="g1">
     <image
