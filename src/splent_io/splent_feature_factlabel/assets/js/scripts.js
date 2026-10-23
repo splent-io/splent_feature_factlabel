@@ -18,9 +18,13 @@ const MARGING_BETWEEN_PROPERTIES = 3;
 const PROPERTIES_VALUES_SPACE = 10;
 const PROPERTIES_RATIO_SPACE = 3;
 
-const EXPANDED_ICON = '\uf150';
-const COLLAPSED_ICON = '\uf152';
-const HREF_ICON = '\uf0ac';
+// The label's own icons are plain characters in its own font. They were
+// Font Awesome glyphs (private use code points), which only drew while the
+// page's theme happened to load that font, and never in a downloaded SVG.
+const ICON_FONT_FAMILY = PROPERTY_FONT_FAMILY;
+const EXPANDED_ICON = '\u25BC';  // ▼
+const COLLAPSED_ICON = '\u25BA';  // ►
+const HREF_ICON = '\u2197';  // ↗
 
 // GLOBAL VARIABLES
 var maxWidth;
@@ -226,7 +230,7 @@ var titleSize = title.node().getBBox();
          .attr("x", maxWidth - 5)
          .attr("dy", ".35em")
          .attr("y", PROPERTY_HEIGHT / 2)
-         .attr('font-family', 'FontAwesome')
+         .attr('font-family', ICON_FONT_FAMILY)
          .attr("fill", "currentColor")
          .attr('font-size', "12pt")
          .text(HREF_ICON)
@@ -306,7 +310,7 @@ function updateProperties(data, id) {
                .attr("x", function (d) { return get_indentation(d); })
                .attr("dy", ".35em")
                .attr("y", PROPERTY_HEIGHT / 2)
-               .attr('font-family', 'FontAwesome')
+               .attr('font-family', ICON_FONT_FAMILY)
                .attr("fill", "currentColor")
                .attr('font-size', COLLAPSEICON_FONT_SIZE)
                .text(function (d) { return hasChildrenProperties(d) && getChildrenProperties(data, d, false).length == 0 ? COLLAPSED_ICON : EXPANDED_ICON; })
