@@ -55,8 +55,7 @@ metrics-status = { usage = "", help = "Show how many hubfiles have extracted met
 pending = { usage = "", help = "Show how many hubfiles are missing FactLabels." }
 
 [tool.splent.contract.requires]
-features = ["hubfile"]
-features_optional = ["dataset"]
+features = ["dataset>=0.4.0", "hubfile"]
 env_vars = []
 signals  = ["hubfile-created"]
 
