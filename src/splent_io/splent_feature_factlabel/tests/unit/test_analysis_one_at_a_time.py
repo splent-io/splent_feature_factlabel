@@ -7,6 +7,7 @@ and background tasks run in threads: two at once failed with
 
 import threading
 import time
+from contextlib import contextmanager
 from types import SimpleNamespace
 
 from splent_io.splent_feature_factlabel import services
@@ -25,12 +26,17 @@ def test_two_threads_never_compute_at_the_same_time(monkeypatch):
             running[0] -= 1
         return SimpleNamespace(metadata=SimpleNamespace(), to_json=lambda: {})
 
+    class Storage:
+        @contextmanager
+        def local_file(self, hubfile):
+            yield "model.uvl"
+
     monkeypatch.setattr(
         services.FMCharacterization, "from_path", staticmethod(characterize)
     )
+    monkeypatch.setattr(services, "StorageService", Storage)
     hubfile = SimpleNamespace(
         name="model.uvl",
-        get_path=lambda: "model.uvl",
         get_dataset=lambda: SimpleNamespace(get_zenodo_metadata=lambda: {}),
     )
     threads = [

@@ -9,6 +9,7 @@ from fmfactlabel import FMCharacterization
 from splent_io.splent_feature_factlabel import _flamapy_patches
 from splent_io.splent_feature_hubfile.models import Hubfile
 from splent_io.splent_feature_hubfile.repositories import HubfileViewRecordRepository
+from splent_io.splent_feature_hubfile.storage import StorageService
 
 logger = logging.getLogger(__name__)
 
@@ -68,9 +69,11 @@ class FactlabelService:
         dataset_metadata = hubfile.get_dataset().get_zenodo_metadata()
         logger.info(f"dataset_metadata: {dataset_metadata}")
 
-        with _ANALYSIS_LOCK:
+        # The model as hubfile's storage hands it over: a path on this
+        # machine, which a remote store downloads to first.
+        with _ANALYSIS_LOCK, StorageService().local_file(hubfile) as path:
             characterization = FMCharacterization.from_path(
-                hubfile.get_path(), light_fact_label=light_fact_label
+                path, light_fact_label=light_fact_label
             )
         characterization.metadata.name = hubfile.name
 

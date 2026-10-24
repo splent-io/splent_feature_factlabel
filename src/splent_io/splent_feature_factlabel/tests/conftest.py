@@ -8,12 +8,16 @@ PASSWORD = "secret-123456"
 
 
 @pytest.fixture
-def storage(tmp_path, monkeypatch):
-    """Point the hub's storage (PROTECTED_UPLOADS_DIR) and the temp folders
-    (UPLOADS_DIR) at tmp_path."""
+def storage(tmp_path, monkeypatch, test_app):
+    """Point the hub's storage (PROTECTED_UPLOADS_DIR, and HUBFILE_STORAGE_ROOT
+    whatever the product sets it to) and the temp folders (UPLOADS_DIR) at
+    tmp_path."""
     monkeypatch.setenv("WORKING_DIR", str(tmp_path))
     monkeypatch.setenv("PROTECTED_UPLOADS_DIR", str(tmp_path / "protected"))
     monkeypatch.setenv("UPLOADS_DIR", str(tmp_path / "uploads"))
+    monkeypatch.setitem(
+        test_app.config, "HUBFILE_STORAGE_ROOT", str(tmp_path / "protected" / "hubfile")
+    )
     return tmp_path
 
 
