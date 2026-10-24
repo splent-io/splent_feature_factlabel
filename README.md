@@ -14,6 +14,15 @@ product starts. What this feature provides and requires is listed in the
 splent feature:add splent_feature_factlabel
 ```
 
+## What explore narrows by
+
+When the product has explore 0.4.0 or later, this feature registers one of
+its facets (`facets.py`): the number of features of a dataset's models, and
+of each model, from the metrics the full fact label materialises
+(`HubfileMetrics.features`). The explore page offers it as a range, and the
+search API takes `features_min` and `features_max`. An older explore read
+those metrics itself.
+
 ## Develop
 
 ```bash

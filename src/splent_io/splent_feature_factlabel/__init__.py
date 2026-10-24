@@ -1,3 +1,6 @@
+import importlib
+
+from flask_babel import lazy_gettext as _l
 from splent_framework.blueprints.base_blueprint import create_blueprint
 from splent_framework.services.service_locator import register_service
 
@@ -11,6 +14,27 @@ def init_feature(app):
     # The FactLabel URL is a UVL-domain concern; expose it to templates without
     # the generic hubfile model knowing about it.
     app.add_template_global(FactlabelService.external_url, name="factlabel_url")
+    _register_facets()
+
+
+def _register_facets():
+    """What explore's page can narrow by: the number of features of a
+    dataset's models, and of each model. explore is optional, and a release
+    of it older than its facet registry (0.4.0) read the metrics itself."""
+    try:
+        explore = importlib.import_module("splent_io.splent_feature_explore.facets")
+    except ImportError:
+        return
+    from splent_io.splent_feature_factlabel.facets import features_in, features_of
+
+    explore.register_facet(
+        "features",
+        _l("Number of features"),
+        field="number_of_features",
+        dataset_value=features_in,
+        hubfile_value=features_of,
+        order=10,
+    )
 
 
 def inject_context_vars(app):
