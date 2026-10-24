@@ -38,7 +38,8 @@ def test_the_label_of_a_local_file_is_for_its_owner(
 ):
     file_id = _file(test_client, make_user, make_dataset, make_hubfile, doi=None)
 
-    assert test_client.get(f"/factlabel/view/{file_id}").status_code == 403
+    # Not there for anyone else, so the id says nothing (DS-2).
+    assert test_client.get(f"/factlabel/view/{file_id}").status_code == 404
     login()
     assert test_client.get(f"/factlabel/view/{file_id}").status_code == 200
 

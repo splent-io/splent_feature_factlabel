@@ -1,8 +1,7 @@
 import logging
 import uuid
 
-from flask import abort, jsonify, make_response, request
-from flask_login import current_user
+from flask import jsonify, make_response, request
 
 from splent_framework.services.service_locator import service_proxy
 
@@ -20,16 +19,16 @@ VIEW_COOKIE_MAX_AGE = 60 * 60 * 24 * 365 * 2  # two years
 
 factlabel_service = FactlabelService()
 hubfile_service = service_proxy("HubfileService")
+# Who may read a dataset, and so the labels of its files (DS-2).
+dataset_access = service_proxy("DatasetAccessPolicy")
 
 
 @factlabel_bp.route("/factlabel/view/<int:file_id>", methods=["GET"])
 def view_factlabel(file_id):
     hubfile = hubfile_service.get_or_404(file_id)
-    # Same rule as the file itself (hubfile): the label describes the model.
-    dataset = hubfile.dataset
-    if not (dataset.ds_meta_data and dataset.ds_meta_data.dataset_doi):
-        if not current_user.is_authenticated or dataset.user_id != current_user.id:
-            abort(403)
+    # The label describes the model, so it is read by whoever may read the
+    # file, and a 404 for anyone else: dataset's access policy (DS-2).
+    dataset_access.readable_or_404(hubfile.dataset)
 
     try:
         content = factlabel_service.parse_factlabel(hubfile)
