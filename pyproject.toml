@@ -34,7 +34,7 @@ cli_version = "1.25.1"
 # and provides.routes_manual (routes built from configuration at
 # registration time, which have no literal path to find in source).
 [tool.splent.contract]
-description = "FM Fact Label of every UVL model: computed in the background, shown in the file workbench, and materialised as typed metrics for the statistics dashboard"
+description = "FM Fact Label of every UVL model: computed in the background, shown in the file workbench, materialised as typed metrics, the number of features explore narrows by, and the characterisation of the corpus and its export in statistics' dashboard"
 archetype = "full"
 
 [tool.splent.contract.provides]
@@ -56,13 +56,13 @@ pending = { usage = "", help = "Show how many hubfiles are missing FactLabels." 
 
 [tool.splent.contract.requires]
 features = ["dataset>=0.4.0", "hubfile>=0.5.0"]
-features_optional = ["explore>=0.4.0"]
+features_optional = ["explore>=0.4.0", "statistics"]
 env_vars = []
 signals  = ["hubfile-created"]
 
 [tool.splent.contract.extensible]
 services  = ["FactlabelService"]
-templates = ["hooks/factlabel_modal.html", "hooks/factlabel_panel.html", "hooks/factlabel_scripts.html"]
+templates = ["hooks/factlabel_modal.html", "hooks/factlabel_panel.html", "hooks/factlabel_scripts.html", "hooks/factlabel_statistics_corpus.html"]
 models    = ["FactLabel", "HubfileMetrics"]
 hooks     = ["dataset.view.scripts", "hubfile.workbench.content", "hubfile.workbench.side_panel"]
 routes    = true

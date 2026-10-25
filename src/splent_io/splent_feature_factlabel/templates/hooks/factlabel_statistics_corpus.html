@@ -1,0 +1,138 @@
+{#- The characterisation of the corpus, factlabel's section of statistics'
+    dashboard (dashboard.py's corpus(), as `section`), drawn with the
+    dashboard's macros: the models of the version each lineage shows. -#}
+{% from "statistics/_macros.html" import kpi, stats_card, breakdown_table, top_table, chart %}
+
+<hr class="my-5">
+
+<div class="d-flex align-items-center justify-content-between mb-4" id="corpus">
+    <h2 class="mb-0">
+        <i data-feather="cpu" class="me-2 text-info"></i>
+        Corpus characterisation
+    </h2>
+    <span class="text-muted small">
+        Materialised from fact labels — {{ section.metrics_ok }} of
+        {{ section.hubfiles_with_factlabel }} models ({{ section.coverage_pct }}%)
+    </span>
+</div>
+
+{# Coverage KPIs #}
+<div class="row g-4 mb-4">
+    {{ kpi("Models", section.total_hubfiles, "file-text", "primary") }}
+    {{ kpi("With fact label", section.hubfiles_with_factlabel, "check-square", "info") }}
+    {{ kpi("Metrics extracted", section.metrics_ok, "bar-chart-2", "success") }}
+    {{ kpi("Errored", section.metrics_errored, "alert-triangle", "warning") }}
+    {{ kpi("Coverage %", section.coverage_pct, "percent", "secondary") }}
+    {{ kpi("Satisfiable %", section.satisfiable_pct, "check-circle", "success") }}
+</div>
+
+{# Satisfiability and the composition of the constraints and the groups #}
+<div class="row g-4 mb-4">
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h3 class="card-title mb-0">
+                    <i data-feather="check-circle" class="me-2 text-success"></i>
+                    Satisfiability
+                </h3>
+            </div>
+            <div class="card-body">
+                {{ chart("satChart", {
+                    "type": "hbar",
+                    "labels": ["Satisfiable", "Unsatisfiable", "Unknown"],
+                    "series": [{
+                        "label": "Models",
+                        "data": [section.satisfiable_count, section.unsatisfiable_count, section.unknown_satisfiability],
+                        "colors": ["success", "danger", "secondary"],
+                    }],
+                }, height=180) }}
+                <div class="mt-4 text-center text-muted small">
+                    Satisfiable: <span class="fw-bold text-success">{{ section.satisfiable_count }}</span>
+                    · Unsatisfiable: <span class="fw-bold text-danger">{{ section.unsatisfiable_count }}</span>
+                    · Unknown: <span class="fw-bold text-muted">{{ section.unknown_satisfiability }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% for id, title_, icon, color, pairs in [
+        ("constraintTypesChart", "Constraint types (corpus-wide)", "link", "info", section.constraint_types),
+        ("groupTypesChart", "Group types (corpus-wide)", "git-branch", "warning", section.group_types),
+    ] %}
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h3 class="card-title mb-0">
+                    <i data-feather="{{ icon }}" class="me-2 text-{{ color }}"></i>
+                    {{ title_ }}
+                </h3>
+            </div>
+            <div class="card-body">
+                {{ chart(id, {
+                    "type": "hbar",
+                    "labels": pairs | map("first") | list,
+                    "series": [{"label": "Count", "data": pairs | map("last") | list}],
+                }, height=180) }}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{# Statistical summaries — the "headline table" for the paper #}
+<h3 class="mb-3 mt-4">
+    <i data-feather="list" class="me-2 text-secondary"></i>
+    Statistical summary (per feature model)
+</h3>
+<div class="row g-4 mb-4">
+    <div class="col-lg-3 col-md-6">{{ stats_card("Features", section.summary_features, "hash") }}</div>
+    <div class="col-lg-3 col-md-6">{{ stats_card("Cross-tree constraints", section.summary_constraints, "link-2") }}</div>
+    <div class="col-lg-3 col-md-6">{{ stats_card("Tree depth", section.summary_depth, "git-commit") }}</div>
+    <div class="col-lg-3 col-md-6">{{ stats_card("Branching factor", section.summary_branching_factor, "share-2") }}</div>
+</div>
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">{{ stats_card("Configurations (exact only)", section.summary_configurations, "grid") }}</div>
+    <div class="col-lg-6">{{ breakdown_table("Feature classification (sum across corpus)", section.feature_classification, "text-bg-secondary", "layers") }}</div>
+</div>
+
+{# Distributions #}
+{% for pair in [
+    [("featuresHistChart", "Features per model (log buckets)", "bar-chart", "primary", section.features_histogram),
+     ("constraintsHistChart", "Cross-tree constraints per model (log buckets)", "bar-chart", "danger", section.constraints_histogram)],
+    [("depthHistChart", "Tree depth distribution", "bar-chart-2", "success", section.depth_histogram),
+     ("configsHistChart", "Number of configurations (log buckets, exact only)", "bar-chart-2", "warning", section.configurations_histogram)],
+] %}
+<div class="row g-4 mb-4">
+    {% for id, title_, icon, color, histogram in pair %}
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h3 class="card-title mb-0">
+                    <i data-feather="{{ icon }}" class="me-2 text-{{ color }}"></i>
+                    {{ title_ }}
+                </h3>
+            </div>
+            <div class="card-body">
+                {{ chart(id, {
+                    "type": "bar",
+                    "labels": histogram.labels,
+                    "series": [{"label": "Models", "data": histogram.counts, "color": color}],
+                }, height=120) }}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endfor %}
+
+{# Tops by corpus complexity #}
+<div class="row g-4 mb-4">
+    <div class="col-lg-4">
+        {{ top_table("Largest models (features)", section.top_by_features, "Features", "text-bg-primary", "hash") }}
+    </div>
+    <div class="col-lg-4">
+        {{ top_table("Most constrained models", section.top_by_constraints, "CTCs", "text-bg-danger", "link-2") }}
+    </div>
+    <div class="col-lg-4">
+        {{ top_table("Most configurations", section.top_by_configurations, "Configs", "text-bg-warning", "grid") }}
+    </div>
+</div>

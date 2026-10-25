@@ -23,6 +23,24 @@ of each model, from the metrics the full fact label materialises
 search API takes `features_min` and `features_max`. An older explore read
 those metrics itself.
 
+## What statistics shows
+
+When the product has statistics (0.5.0 or later), factlabel fills two of
+its dashboard's slots (`dashboard.py`), so statistics names no fact label:
+
+- the characterisation of the corpus, a section of the dashboard: coverage,
+  satisfiability, the five-number summaries, the histograms, the
+  composition of the constraints and the groups, and the largest, most
+  constrained and most configurable models. It counts the models of the
+  version each dataset lineage shows, only what anyone may read;
+- the export of the metrics, one row per model of a public dataset, which
+  `/statistics/export.csv` and `/statistics/export.json` serve. Every row
+  says the schema it follows (`schema_version`, `1`, raised when a column
+  goes or changes meaning) and carries `dataset_doi` and `relative_path`,
+  the citable key of a row (UV-12).
+
+An older statistics read these tables itself, and gets nothing from here.
+
 ## Develop
 
 ```bash

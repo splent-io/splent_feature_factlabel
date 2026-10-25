@@ -15,6 +15,7 @@ def init_feature(app):
     # the generic hubfile model knowing about it.
     app.add_template_global(FactlabelService.external_url, name="factlabel_url")
     _register_facets()
+    _register_dashboard()
 
 
 def _register_facets():
@@ -35,6 +36,19 @@ def _register_facets():
         hubfile_value=features_of,
         order=10,
     )
+
+
+def _register_dashboard():
+    """The characterisation of the corpus and the export of its metrics, in
+    statistics' dashboard. statistics is optional, and a release of it older
+    than its slots (0.5.0) read these tables itself."""
+    try:
+        slots = importlib.import_module("splent_io.splent_feature_statistics.slots")
+    except ImportError:
+        return
+    from splent_io.splent_feature_factlabel import dashboard
+
+    dashboard.register(slots)
 
 
 def inject_context_vars(app):
