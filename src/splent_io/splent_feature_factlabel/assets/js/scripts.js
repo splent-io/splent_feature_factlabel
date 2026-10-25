@@ -693,7 +693,7 @@ function collapseSubProperties(data) {
          for (let c of children) { VISIBLE_PROPERTIES[c.name] = true; }
       }
    }
-   newData = filterData(data);
+   var newData = filterData(data);
    redrawLabel(newData);
 }
 
@@ -702,7 +702,7 @@ function collapseProperty(data, property) {
    for (let c of children) { VISIBLE_PROPERTIES[c.name] = false; }
    var children = getChildrenProperties(data.analysis, property, true);
    for (let c of children) { VISIBLE_PROPERTIES[c.name] = false; }
-   newData = filterData(data);
+   var newData = filterData(data);
    redrawLabel(newData);
 }
 
@@ -711,7 +711,7 @@ function expandProperty(data, property) {
    for (let c of children) { VISIBLE_PROPERTIES[c.name] = true; }
    var children = getChildrenProperties(data.analysis, property, false);
    for (let c of children) { VISIBLE_PROPERTIES[c.name] = true; }
-   newData = filterData(data);
+   var newData = filterData(data);
    redrawLabel(newData);
 }
 
@@ -785,7 +785,7 @@ document.addEventListener("DOMContentLoaded", function () {
      const modalBodyText = document.querySelector(
        "#metricModal .modal-body"
      ).textContent;
-     text = modalBodyText.split(", ").join("\n");
+     const text = modalBodyText.split(", ").join("\n");
      copyToClipboard(text);
    });
  });
