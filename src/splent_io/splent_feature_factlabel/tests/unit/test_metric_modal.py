@@ -7,7 +7,8 @@ in it, so a name can be markup, and the dataset page that draws the label is
 public. The dialog is built from elements and text, never from markup.
 
 The suite has no browser, so assets/js/scripts.js runs in node, against a
-stand-in for the page that records every string given to innerHTML.
+stand-in for the page that records every string given to innerHTML, and
+for the modules it imports.
 """
 
 import json
@@ -61,10 +62,16 @@ const document = {
 const context = vm.createContext({
     document,
     window: {},
-    bootstrap: { Modal: class { show() {} } },
+    Modal: class { show() {} },
     metrics: JSON.parse(fs.readFileSync(process.argv[3], "utf8")),
 });
-vm.runInContext(fs.readFileSync(process.argv[2], "utf8"), context);
+// An ES module: the context stands in for what it imports (d3, Bootstrap's
+// Modal), and its exports are plain functions here.
+const source = fs
+    .readFileSync(process.argv[2], "utf8")
+    .replace(/^import .*$/gm, "")
+    .replace(/^export /gm, "");
+vm.runInContext(source, context);
 const shown = vm.runInContext(
     "metrics.map((metric) => { showMetricModal(metric); return { title: JSON.parse(JSON.stringify(document.getElementById('metricModalLabel'))), body: JSON.parse(JSON.stringify(document.querySelector('#metricModal .modal-body'))) }; })",
     context

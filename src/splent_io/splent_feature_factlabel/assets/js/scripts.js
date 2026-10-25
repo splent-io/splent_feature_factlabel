@@ -1,3 +1,9 @@
+// The FM Fact Label of a model, drawn with d3 into the page's .chart SVG
+// (drawFMFactLabel). d3 is an npm dependency the bundle ships; Bootstrap,
+// for the metric modal, is the shell's (a peerDependency, window.bootstrap).
+import * as d3 from "d3";
+import { Modal } from "bootstrap";
+
 const POINT_TO_PIXEL = 1.3281472327365;
 //const TITLE_FONT_FAMILY = "Franklin Gothic Heavy";
 const TITLE_FONT_FAMILY = "'Libre Franklin', sans-serif";
@@ -43,23 +49,15 @@ var VISIBLE_PROPERTIES = {};
 var ALL_DATA;
 var chart;
 
-var IMPORTS = ['https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@900',
-   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css'];
+// The title's face, Libre Franklin Black, is self-hosted: the bundle's
+// stylesheet (dist/factlabel.css) declares it from @fontsource/libre-franklin,
+// so the label imports nothing from another origin, as it once imported the
+// face and Font Awesome from Google Fonts and cdnjs.
 
-function drawFMFactLabel(data) {
+export function drawFMFactLabel(data) {
    chart = d3.select(".chart");  // The svg 
 
    chart.style("color", "var(--bs-body-color)");
-
-   // chart.append('defs')
-   //    .append('style')
-   //    .attr('type', 'text/css')
-   //    .text("@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@900');");
-   chart.selectAll('defs')
-      .data(IMPORTS, d => d)
-      .join("style")
-      .attr('type', 'text/css')
-      .text(function (d) { return "@import url('" + d + "');"; });
 
   // Create a div for mouse hover effect
    tooltip = d3
@@ -562,7 +560,7 @@ function getChildrenProperties(data, property, recursively) {
    }
    if (recursively) {
       for (let c of children) {
-         subChildren = getChildrenProperties(data, c);
+         var subChildren = getChildrenProperties(data, c);
          for (let sb of subChildren) {
             children.push(sb);
          }
@@ -636,8 +634,8 @@ function calculateMaxIndentationWidth(data) {
 }
 
 function filterData(data) {
-   metrics = data.metrics;
-   analysis = data.analysis;
+   var metrics = data.metrics;
+   var analysis = data.analysis;
    if (d3.select("#collapseZeroValues").property("checked")) {
       metrics = metrics.filter(function (d, i) { return get_value(d) != '0'; });
       analysis = analysis.filter(function (d, i) { return get_value(d) != '0'; });
@@ -831,10 +829,8 @@ document.addEventListener("DOMContentLoaded", function () {
    } else {
      modalBody.textContent = metric.value.join(", ");
    }
-   const metricModal = new bootstrap.Modal(
+   const metricModal = new Modal(
      document.getElementById("metricModal")
    );
    metricModal.show();
  }
-
-window.drawFMFactLabel = drawFMFactLabel;

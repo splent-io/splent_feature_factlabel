@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "feature": "splent_feature_factlabel",
+  "mode": "production",
+  "entries": {
+    "factlabel": {
+      "type": "classic",
+      "js": [
+        "factlabel.bundle.js"
+      ],
+      "css": [
+        "factlabel.css"
+      ]
+    }
+  },
+  "files": {
+    "assets/libre-franklin-cyrillic-900-normal.71d949489686eca75f05.woff": {
+      "size": 10312,
+      "sha256": "dc02438912bfe5eefd724113ef0093a04eaa95db4747a21a45dd223de35af79a",
+      "sha384": "ggEcSEB3NJLLT6/v+DFnM/Zx2MccValjb6/Ggaxcdoze90HS0VFEWYyI/wEc0YCA"
+    },
+    "assets/libre-franklin-cyrillic-900-normal.f690b588a28a6cfd2b86.woff2": {
+      "size": 8256,
+      "sha256": "f3e8df4290c9afdd48b81d4d6d91d90e305015a3f0a2a452f4dafe972f2cdce9",
+      "sha384": "fcTFyoFFy7Tz0q3OTTl5/VWmCg9z2qAWdh2KvOHzvHnY8PzNxGLdbZUNGwPfl87A"
+    },
+    "assets/libre-franklin-cyrillic-ext-900-normal.7a41999ab7e674f21bcd.woff2": {
+      "size": 10728,
+      "sha256": "b5357e7913d19d298ddfa8155b2d1fedf6d006865e8191fbe88a6e9a4fbd9d9a",
+      "sha384": "sC9EhHSv7L9hFsGy1an8ycRwDQob8jBhohqeLdUKKA/uW3lFCS/p/D0hGhRb6hpW"
+    },
+    "assets/libre-franklin-cyrillic-ext-900-normal.d3092d81fdee3b02da81.woff": {
+      "size": 14248,
+      "sha256": "21ce6a84537eaa54d91a3a2ea62c42d83d691e104425d8b9ba4dadf7acc4a352",
+      "sha384": "3onpwL7hbuYNgfKAbqewsm5UNb1Tez1tFAnJf4E4NO3076fiEKXV6iitQ5Aq2EqB"
+    },
+    "assets/libre-franklin-latin-900-normal.63c4ca55814e4ce0dc0e.woff": {
+      "size": 19644,
+      "sha256": "3aa0d4eac208676023b5c167a42082efc7a1957d0fc920a2593a4a9782c2b341",
+      "sha384": "qiR0msCmHqOSJj8MqkjO5rsE5mFh1V74VpOw09f4G2G8/SymPyDmBpV4V3it0M2x"
+    },
+    "assets/libre-franklin-latin-900-normal.aa6ddc140934d566d610.woff2": {
+      "size": 15464,
+      "sha256": "f8386fc03ba814a07ec894149767443c12c0745b11cab042ae76ac66c18f2955",
+      "sha384": "Xv/paLi2FkM8ZqSdDt6QqHlklJg1gGtgO9b98/I2BGVEDaSXfT6dP2arxxC4IOHh"
+    },
+    "assets/libre-franklin-latin-ext-900-normal.682e88373d5a375b8644.woff2": {
+      "size": 14472,
+      "sha256": "eccb13c2a84521306e73d2fdc024e8c053d8788b32b9be29623e1ecf6c33881e",
+      "sha384": "MZEidSTZz0K2u2LKdD/U5kO68P7Wked1Ri5PXubHS1yLdaj0fFoYyjtm0QnuM1gT"
+    },
+    "assets/libre-franklin-latin-ext-900-normal.efc905ec05cb5b112099.woff": {
+      "size": 19940,
+      "sha256": "41f69dbe541b75c67771e1efd6a512cfe6d9c46077961f9fd4464bf9f1885901",
+      "sha384": "dD5qW5xIm3YWEr8mMkf1hjrPP640+5iwKqNIYiaiOaMsiWHFx6m6PuQgPSqpPmaj"
+    },
+    "assets/libre-franklin-vietnamese-900-normal.29cd6a465d356a1dfbae.woff": {
+      "size": 6412,
+      "sha256": "2116be07325091881f86d642439f8e1d37628089743268ef567521ce771be217",
+      "sha384": "/v+78b0mhVBpA5jGonm1JCaNlkW9RXMw2sYDvhjnfPSJDjObDdYS3CgpnZnmHqqh"
+    },
+    "assets/libre-franklin-vietnamese-900-normal.4dea7d30bbd4b1a6023b.woff2": {
+      "size": 4548,
+      "sha256": "4cf421df6c7e8b421d9e0847d6e06ee0c182c291befbfe554bdcb1abe0817956",
+      "sha384": "OWnZfmEZt0wE8pyVPLQOVK/Bin9beVRkwslDPqBgmEmTcqD+UKBIhLX+vGlwQHvE"
+    },
+    "factlabel.bundle.js": {
+      "size": 80666,
+      "sha256": "a5b4cd50a8ffd92419e93e5d1fa5072360a209f3b402fdad84ed7f2cc1a505d2",
+      "sha384": "euAbuD7+t9lReFW5pk4lA/jOwi8N5ITA0sJWFQ97TimkHFCjzdm0aNmMVNoq90lW"
+    },
+    "factlabel.css": {
+      "size": 2396,
+      "sha256": "2214e4b3a26b8f8ae021bce06b683b06d8f2bdf6f2dde9a37a735a9f3683222c",
+      "sha384": "fg8pQwHphNXGNwqINdjgEyXIHL5bnYEZ3814XX1nbFEHTYUGCFSZyNTmTp5AM2kz"
+    }
+  },
+  "bundled": [
+    {
+      "name": "@fontsource/libre-franklin",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "origin": "feature"
+    },
+    {
+      "name": "d3",
+      "version": "7.9.0",
+      "license": "ISC",
+      "origin": "feature"
+    },
+    {
+      "name": "d3-array",
+      "version": "3.2.4",
+      "license": "ISC",
+      "origin": "feature"
+    },
+    {
+      "name": "d3-brush",
+      "version": "3.0.0",
+      "license": "ISC",
+      "origin": "feature"
+    },
+    {
+      "name": "d3-color",
+      "version": "3.1.0",
+      "license": "ISC",
+      "origin": "feature"
+    },
+    {
+      "name": "d3-dispatch",
+      "version": "3.0.1",
+      "license": "ISC",
+      "origin": "feature"
+    },
+    {
+      "name": "d3-ease",
+      "version": "3.0.1",
+      "license": "BSD-3-Clause",
+      "origin": "feature"
+    },
+    {
+      "name": "d3-format",
+      "version": "3.1.2",
+      "license": "ISC",
+      "origin": "feature"
+    },
+    {
+      "name": "d3-interpolate",
+      "version": "3.0.1",
+      "license": "ISC",
+      "origin": "feature"
+    },
+    {
+      "name": "d3-scale",
+      "version": "4.0.2",
+      "license": "ISC",
+      "origin": "feature"
+    },
+    {
+      "name": "d3-selection",
+      "version": "3.0.0",
+      "license": "ISC",
+      "origin": "feature"
+    },
+    {
+      "name": "d3-timer",
+      "version": "3.0.1",
+      "license": "ISC",
+      "origin": "feature"
+    },
+    {
+      "name": "d3-transition",
+      "version": "3.0.1",
+      "license": "ISC",
+      "origin": "feature"
+    },
+    {
+      "name": "d3-zoom",
+      "version": "3.0.0",
+      "license": "ISC",
+      "origin": "feature"
+    },
+    {
+      "name": "webpack",
+      "version": "5.112.2",
+      "license": "MIT",
+      "origin": "toolchain"
+    }
+  ],
+  "peers": {
+    "bootstrap": "^5.2.0"
+  },
+  "shell": {
+    "bootstrap-css": "^5.2.0",
+    "icons": "feather"
+  },
+  "provides": {},
+  "consumes": {},
+  "csp": {},
+  "toolchain": {
+    "image": "splent-frontend:8a612c0b1551541b",
+    "context": "8a612c0b1551541b23b4ac43b5e44b7a78a4637781bbb6e853927020b2eeebd0",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "webpack": "5.112.2"
+  },
+  "lock_sha256": "ec9e78cec57ce26f017483271da0e77db4d99db2c18f56ab5b036f4677e1be2a"
+}

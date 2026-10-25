@@ -55,7 +55,9 @@ def test_the_workbench_shows_the_panel(
     assert 'data-panel-key="factlabel"' in body
     assert 'class="col-lg-7 col-12 workbench-uvl-row"' in body  # beside the UVL
     assert 'id="metricModal"' in body
-    assert "factlabel.bundle.js" in body and "d3@7" in body
+    assert "factlabel.bundle.js" in body and "factlabel.css" in body
+    # d3 and the title's face ship with the bundle (SD-01), from no CDN.
+    assert "cdn.jsdelivr.net" not in body and "fonts.googleapis.com" not in body
     assert content["factlabel_ready"] is True
     assert _name(content["factlabel"]) == "pizza.uvl"
     assert content["factlabel_external_url"].startswith(

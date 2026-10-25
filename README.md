@@ -41,6 +41,36 @@ its dashboard's slots (`dashboard.py`), so statistics names no fact label:
 
 An older statistics read these tables itself, and gets nothing from here.
 
+## Frontend
+
+The label is drawn in the browser, in the file workbench's FactLabel panel
+on the dataset page. `assets/js/scripts.js` draws it with d3
+(`drawFMFactLabel`), and `assets/js/panel.js` wires the panel to the
+workbench's events (`workbench:loading`, `workbench:content`,
+`workbench:panel-toggled`) and downloads the label as an SVG. The SPLENT
+toolchain builds both into `assets/dist/factlabel.bundle.js` (entry
+`factlabel`, a classic script, loaded where the panel's inline script was)
+and `assets/dist/factlabel.css`, which `hooks/factlabel_scripts.html` links.
+
+Nothing of it comes from another origin. `d3` 7.9.0 is an npm dependency
+in `frontend/package.json`, the version the CDN's `d3@7` served, and so is
+the title's face, Libre Franklin Black, from `@fontsource/libre-franklin`
+(OFL-1.1, a licence the release gate names for review): the stylesheet
+declares it, and the SVG a visitor downloads carries it inside, so the file
+looks the same offline. The label once imported that face from Google Fonts
+and Font Awesome from cdnjs into its SVG; its icons are plain characters of
+its own font now. The metric dialog is Bootstrap's `Modal`, the shell's, a
+`peerDependency` (`^5.2.0`), and the panel's markup uses the shell's CSS and
+feather icons, declared in `splent.shell`, so `product:validate` checks the
+product provides them.
+
+```bash
+splent feature:compile factlabel            # build it once, in development mode
+splent feature:compile factlabel --watch    # again on every change
+splent feature:compile factlabel --verify   # the files match assets/meta/manifest.json
+splent feature:npm factlabel outdated       # a newer d3?
+```
+
 ## Develop
 
 ```bash
