@@ -9,6 +9,14 @@ def _name(label):
     return next(e["value"] for e in label["metadata"] if e["name"] == "Name")
 
 
+def _panel_key(test_client):
+    """The key of the file's panel in this app, as hubfile names it."""
+    from splent_io.splent_feature_hubfile.hooks import workbench_panel
+
+    with test_client.application.app_context():
+        return workbench_panel()["key"]
+
+
 def _file(test_client, make_user, make_dataset, make_hubfile, doi="10.1234/test1"):
     with test_client.application.app_context():
         return make_hubfile(
@@ -53,7 +61,9 @@ def test_the_workbench_shows_the_panel(
     content = test_client.get(f"/hubfiles/{file_id}/workbench-content").get_json()
 
     assert 'data-panel-key="factlabel"' in body
-    assert 'class="col-lg-7 col-12 workbench-uvl-row"' in body  # beside the UVL
+    # Beside the file's panel, whose key is its one file type's (uvl in a
+    # hub of UVL models, hubfile's default in an app without uvl).
+    assert f'class="col-lg-7 col-12 workbench-{_panel_key(test_client)}-row"' in body
     assert 'id="metricModal"' in body
     assert "factlabel.bundle.js" in body and "factlabel.css" in body
     # d3 and the title's face ship with the bundle (SD-01), from no CDN.
