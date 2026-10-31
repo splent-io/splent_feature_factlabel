@@ -9,7 +9,7 @@
                         data-bs-toggle="tooltip"
                         title="Collapse / expand"
                         aria-label="Collapse / expand">
-                    <i data-feather="chevron-down" class="panel-toggle-icon"></i>
+                    {{ icon('chevron-down', size=24, class_='panel-toggle-icon') }}
                 </button>
                 <img src="{{ url_for('factlabel.assets', subfolder='vendor', filename='fmfactlabel/factlabel_logo.svg') }}"
                      alt="FM Fact Label" class="panel-header-logo" height="30" width="auto" />
@@ -23,7 +23,7 @@
                             aria-expanded="false"
                             title="Display options"
                             aria-label="Display options">
-                        <i data-feather="settings"></i>
+                        {{ icon('settings', size=24) }}
                     </button>
                     <div class="dropdown-menu dropdown-menu-end p-3" style="min-width: 220px;">
                         <div class="form-check mb-2">
@@ -41,7 +41,7 @@
                         class="btn btn-sm btn-light"
                         data-bs-toggle="tooltip" title="Download SVG"
                         aria-label="Download SVG">
-                    <i data-feather="download"></i>
+                    {{ icon('download', size=24) }}
                 </button>
                 <a href="{% if selected_file %}{{ factlabel_url(selected_file) }}{% else %}#{% endif %}"
                    id="workbench-factlabel-external"
@@ -51,7 +51,7 @@
                    data-bs-toggle="tooltip" title="Open FactLabel in new tab">
                     <span class="me-2 small">Open with</span>
                     <img src="{{ url_for('factlabel.assets', subfolder='vendor', filename='fmfactlabel/factlabel_logo.svg') }}"
-                         alt="FM Fact Label" style="height: 14px; width: auto;" />
+                         alt="FM Fact Label" class="workbench-brand-logo" height="14" />
                 </a>
             </div>
         </div>

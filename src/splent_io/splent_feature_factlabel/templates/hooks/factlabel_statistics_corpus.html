@@ -7,7 +7,7 @@
 
 <div class="d-flex align-items-center justify-content-between mb-4" id="corpus">
     <h2 class="mb-0">
-        <i data-feather="cpu" class="me-2 text-info"></i>
+        {{ icon('cpu', size=24, class_='me-2 text-info') }}
         Corpus characterisation
     </h2>
     <span class="text-muted small">
@@ -32,7 +32,7 @@
         <div class="card h-100">
             <div class="card-header">
                 <h3 class="card-title mb-0">
-                    <i data-feather="check-circle" class="me-2 text-success"></i>
+                    {{ icon('check-circle', size=24, class_='me-2 text-success') }}
                     Satisfiability
                 </h3>
             </div>
@@ -54,7 +54,7 @@
             </div>
         </div>
     </div>
-    {% for id, title_, icon, color, pairs in [
+    {% for id, title_, icon_name, color, pairs in [
         ("constraintTypesChart", "Constraint types (corpus-wide)", "link", "info", section.constraint_types),
         ("groupTypesChart", "Group types (corpus-wide)", "git-branch", "warning", section.group_types),
     ] %}
@@ -62,7 +62,7 @@
         <div class="card h-100">
             <div class="card-header">
                 <h3 class="card-title mb-0">
-                    <i data-feather="{{ icon }}" class="me-2 text-{{ color }}"></i>
+                    {{ icon(icon_name, size=24, class_='me-2 text-' ~ color) }}
                     {{ title_ }}
                 </h3>
             </div>
@@ -80,7 +80,7 @@
 
 {# Statistical summaries — the "headline table" for the paper #}
 <h3 class="mb-3 mt-4">
-    <i data-feather="list" class="me-2 text-secondary"></i>
+    {{ icon('list', size=24, class_='me-2 text-secondary') }}
     Statistical summary (per feature model)
 </h3>
 <div class="row g-4 mb-4">
@@ -102,12 +102,12 @@
      ("configsHistChart", "Number of configurations (log buckets, exact only)", "bar-chart-2", "warning", section.configurations_histogram)],
 ] %}
 <div class="row g-4 mb-4">
-    {% for id, title_, icon, color, histogram in pair %}
+    {% for id, title_, icon_name, color, histogram in pair %}
     <div class="col-lg-6">
         <div class="card h-100">
             <div class="card-header">
                 <h3 class="card-title mb-0">
-                    <i data-feather="{{ icon }}" class="me-2 text-{{ color }}"></i>
+                    {{ icon(icon_name, size=24, class_='me-2 text-' ~ color) }}
                     {{ title_ }}
                 </h3>
             </div>

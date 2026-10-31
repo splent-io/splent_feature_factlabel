@@ -100,7 +100,7 @@ def test_the_panel_s_icon_buttons_say_what_they_do(
     for label in ("Collapse / expand", "Display options", "Download SVG"):
         assert f'aria-label="{label}"' in body
     for icon in ("chevron-down", "settings", "download", "copy"):
-        assert f'data-feather="{icon}"' in body
+        assert f"splent-icon-{icon}" in body
     assert 'class="btn-close" data-bs-dismiss="modal" aria-label="Close"' in body
     assert 'id="copyButton"' in body and "btn-outline-primary" in body
 
