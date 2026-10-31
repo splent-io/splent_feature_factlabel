@@ -13,6 +13,9 @@ class FactLabel(db.Model):
     fact-label runs (unlike HubfileMetrics, which only the full run populates).
     """
 
+    # Kept by the feature itself: not in the admin panel's generic screens.
+    __admin_internal__ = True
+
     __tablename__ = "hubfile_factlabel"
 
     hubfile_id = db.Column(
@@ -44,6 +47,9 @@ class HubfileMetrics(db.Model):
     typed columns and let SQL do the heavy lifting. The row is upserted by
     ``compute_factlabel`` after a successful full (non-light) fact label run.
     """
+
+    # Kept by the feature itself: not in the admin panel's generic screens.
+    __admin_internal__ = True
 
     __tablename__ = "hubfile_metrics"
 
