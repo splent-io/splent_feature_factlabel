@@ -71,3 +71,34 @@ def dataset_label(dataset_id):
             f'attachment; filename="factlabel_dataset_{dataset_id}.json"'
         )
     return response
+
+
+def serves_api_v2() -> bool:
+    """Whether the fact labels are in API v2 (api_v2.py): in a product with
+    dataset_api, whose API v2 they stand on."""
+    import importlib.util
+
+    from splent_framework.refinement.registry import get_registry
+
+    features = get_registry().features
+    if features:
+        return "splent_feature_dataset_api" in features
+    try:
+        return (
+            importlib.util.find_spec("splent_io.splent_feature_dataset_api") is not None
+        )
+    except (ImportError, ValueError):
+        return False
+
+
+def serve_api_v2(state) -> None:
+    """api_v2.py's routes, added as each app registers factlabel_bp, when
+    the product serves API v2."""
+    if not serves_api_v2():
+        return
+    from splent_io.splent_feature_factlabel import api_v2
+
+    api_v2.register(state)
+
+
+factlabel_bp.record(serve_api_v2)
