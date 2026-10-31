@@ -43,14 +43,18 @@ An older statistics read these tables itself, and gets nothing from here.
 
 ## Frontend
 
-The label is drawn in the browser, in the file workbench's FactLabel panel
-on the dataset page. `assets/js/scripts.js` draws it with d3
-(`drawFMFactLabel`), and `assets/js/panel.js` wires the panel to the
-workbench's events (`workbench:loading`, `workbench:content`,
-`workbench:panel-toggled`) and downloads the label as an SVG. The SPLENT
-toolchain builds both into `assets/dist/factlabel.bundle.js` (entry
-`factlabel`, a classic script, loaded where the panel's inline script was)
-and `assets/dist/factlabel.css`, which `hooks/factlabel_scripts.html` links.
+The label is drawn in the browser, in the Fact label view of the file
+workbench on the dataset page (`hubfile.workbench.views`): a tab beside the
+model's code, the width of the workbench, with its display options, its
+SVG and "Open with FM Fact Label" beside the tabs while it is open.
+`assets/js/scripts.js` draws it with d3 (`drawFMFactLabel`), and
+`assets/js/panel.js` follows the workbench's events (`workbench:loading`,
+`workbench:content`, and `workbench:view-shown`, since the label measures
+itself as it is drawn and waits until its tab shows it) and downloads the
+label as an SVG. The SPLENT toolchain builds both, with the view's styles
+(`assets/css/panel.css`), into `assets/dist/factlabel.bundle.js` (entry
+`factlabel`, a classic script, loaded after hubfile's workbench bundle) and
+`assets/dist/factlabel.css`, which `hooks/factlabel_scripts.html` links.
 
 Nothing of it comes from another origin. `d3` 7.9.0 is an npm dependency
 in `frontend/package.json`, the version the CDN's `d3@7` served, and so is
@@ -60,7 +64,7 @@ declares it, and the SVG a visitor downloads carries it inside, so the file
 looks the same offline. The label once imported that face from Google Fonts
 and Font Awesome from cdnjs into its SVG; its icons are plain characters of
 its own font now. The metric dialog is Bootstrap's `Modal`, the shell's, a
-`peerDependency` (`^5.2.0`), and the panel's markup uses the shell's CSS and
+`peerDependency` (`^5.2.0`), and the view's markup uses the shell's CSS and
 feather icons, declared in `splent.shell`, so `product:validate` checks the
 product provides them.
 

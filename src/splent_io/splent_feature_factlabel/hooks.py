@@ -3,7 +3,9 @@
 uvlhub's file workbench showed the FM Fact Label of the open model beside its
 UVL. Here it goes into the room the hubfile feature leaves for it:
 
-- hubfile.workbench.side_panel: the Fact Label panel,
+- hubfile.workbench.views: the Fact label, a tab beside the model's code,
+  the width of the workbench, with its display options, its SVG and the
+  FactLabel app among the buttons it has while it is open,
 - hubfile.workbench.content: the label (and its FactLabel link) in the JSON
   the workbench fetches for each model,
 - dataset.view.scripts: d3, the drawing bundle, the metric modal and the
@@ -13,12 +15,23 @@ UVL. Here it goes into the room the hubfile feature leaves for it:
 import json
 
 from flask import render_template
+from flask_babel import gettext as _
 
 from splent_framework.hooks.template_hooks import register_template_hook
 
 
-def side_panel(selected_file):
-    return render_template("hooks/factlabel_panel.html", selected_file=selected_file)
+def view(selected_file):
+    """The Fact label of the open model, a view of hubfile's workbench."""
+    return {
+        "key": "factlabel",
+        "label": _("Fact label"),
+        "panel": render_template(
+            "hooks/factlabel_panel.html", selected_file=selected_file
+        ),
+        "actions": render_template(
+            "hooks/factlabel_actions.html", selected_file=selected_file
+        ),
+    }
 
 
 def workbench_content(hubfile):
@@ -64,7 +77,7 @@ def dataset_section(dataset):
     )
 
 
-register_template_hook("hubfile.workbench.side_panel", side_panel)
+register_template_hook("hubfile.workbench.views", view)
 register_template_hook("dataset.view.sections", dataset_section)
 register_template_hook("hubfile.workbench.content", workbench_content)
 register_template_hook("dataset.view.scripts", scripts, order=110)

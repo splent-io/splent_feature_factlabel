@@ -1,73 +1,15 @@
-{# The FM Fact Label panel beside the UVL one (hubfile.workbench.side_panel). #}
-<div class="col-lg-5 col-12 workbench-factlabel-row" data-panel-col="factlabel">
-    <div class="card panel-section" data-panel-key="factlabel">
-        <div class="card-header py-2 px-3 panel-header">
-            <div class="d-flex align-items-center gap-2 min-w-0">
-                <button type="button"
-                        class="btn btn-sm btn-light panel-toggle"
-                        data-panel-target="factlabel"
-                        data-bs-toggle="tooltip"
-                        title="Collapse / expand"
-                        aria-label="Collapse / expand">
-                    {{ icon('chevron-down', size=24, class_='panel-toggle-icon') }}
-                </button>
-                <img src="{{ url_for('factlabel.assets', subfolder='vendor', filename='fmfactlabel/factlabel_logo.svg') }}"
-                     alt="FM Fact Label" class="panel-header-logo" height="30" width="auto" />
-            </div>
-            <div class="d-flex align-items-center gap-2 panel-header-actions flex-wrap">
-                <div class="dropdown">
-                    <button type="button"
-                            class="btn btn-sm btn-light"
-                            data-bs-toggle="dropdown"
-                            data-bs-auto-close="outside"
-                            aria-expanded="false"
-                            title="Display options"
-                            aria-label="Display options">
-                        {{ icon('settings', size=24) }}
-                    </button>
-                    <div class="dropdown-menu dropdown-menu-end p-3" style="min-width: 220px;">
-                        <div class="form-check mb-2">
-                            <input class="form-check-input" type="checkbox" id="collapseZeroValues" checked>
-                            <label class="form-check-label small" for="collapseZeroValues">Collapse zero values</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="collapseSubProperties" checked>
-                            <label class="form-check-label small" for="collapseSubProperties">Collapse sub-properties</label>
-                        </div>
-                    </div>
-                </div>
-                <button type="button"
-                        id="workbench-factlabel-download"
-                        class="btn btn-sm btn-light"
-                        data-bs-toggle="tooltip" title="Download SVG"
-                        aria-label="Download SVG">
-                    {{ icon('download', size=24) }}
-                </button>
-                <a href="{% if selected_file %}{{ factlabel_url(selected_file) }}{% else %}#{% endif %}"
-                   id="workbench-factlabel-external"
-                   data-workbench-href="factlabel_external_url"
-                   target="_blank" rel="noopener"
-                   class="btn btn-sm btn-light d-inline-flex align-items-center"
-                   data-bs-toggle="tooltip" title="Open FactLabel in new tab">
-                    <span class="me-2 small">Open with</span>
-                    <img src="{{ url_for('factlabel.assets', subfolder='vendor', filename='fmfactlabel/factlabel_logo.svg') }}"
-                         alt="FM Fact Label" class="workbench-brand-logo" height="14" />
-                </a>
-            </div>
-        </div>
-        <div class="card-body panel-body">
-            <div id="FMFactLabelWrapper" class="w-100 position-relative">
-                <svg id="FMFactLabelChart" class="chart w-100" preserveAspectRatio="xMinYMin meet"></svg>
-                <div id="factLabelSkeleton" class="factlabel-skeleton {% if not selected_file %}d-none{% endif %}">
-                    <span class="skeleton skeleton-line xl mb-3" style="width: 50%;"></span>
-                    <span class="skeleton skeleton-line" style="width: 80%;"></span>
-                    <span class="skeleton skeleton-line" style="width: 65%;"></span>
-                    <span class="skeleton skeleton-block mt-3" style="height: 140px;"></span>
-                    <span class="skeleton skeleton-line mt-3" style="width: 70%;"></span>
-                    <span class="skeleton skeleton-line" style="width: 55%;"></span>
-                    <span class="skeleton skeleton-block mt-3" style="height: 100px;"></span>
-                </div>
-            </div>
-        </div>
+{# The FM Fact Label of the open model, a view of hubfile's workbench
+   (hubfile.workbench.views): drawn the width of the workbench by
+   assets/js/panel.js once its tab is open. #}
+<div id="FMFactLabelWrapper" class="factlabel-view">
+    <svg id="FMFactLabelChart" class="chart" preserveAspectRatio="xMinYMin meet" role="img" aria-label="{{ _('FM Fact Label of the open model') }}"></svg>
+    <div id="factLabelSkeleton" class="factlabel-skeleton{% if not selected_file %} d-none{% endif %}" aria-hidden="true">
+        <span class="skeleton skeleton-line xl mb-3"></span>
+        <span class="skeleton skeleton-line"></span>
+        <span class="skeleton skeleton-line"></span>
+        <span class="skeleton skeleton-block mt-3"></span>
+        <span class="skeleton skeleton-line mt-3"></span>
+        <span class="skeleton skeleton-line"></span>
+        <span class="skeleton skeleton-block mt-3"></span>
     </div>
 </div>

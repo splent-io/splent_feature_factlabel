@@ -126,3 +126,102 @@ msgstr "Or"
 msgid "Group cardinality"
 msgstr "Cardinalidad de grupo"
 
+#: src/splent_io/splent_feature_factlabel/hooks.py:27
+msgid "Fact label"
+msgstr "Fact label"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_actions.html:6
+msgid "Display options"
+msgstr "Opciones de visualización"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_actions.html:12
+msgid "Collapse zero values"
+msgstr "Plegar los valores cero"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_actions.html:16
+msgid "Collapse sub-properties"
+msgstr "Plegar las subpropiedades"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_actions.html:21
+msgid "Download SVG"
+msgstr "Descargar SVG"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_actions.html:29
+msgid "Open the label in the FactLabel app, in a new tab"
+msgstr "Abre la etiqueta en la aplicación FactLabel, en una pestaña nueva"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_actions.html:30
+msgid "Open with"
+msgstr "Abrir con"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:10
+msgid "Dataset fact label"
+msgstr "Fact label del dataset"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:11
+#, python-format
+msgid "What the fact labels of its %(n)s models say together."
+msgstr "Lo que dicen juntas las fact labels de sus %(n)s modelos."
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:15
+msgid "Download the JSON"
+msgstr "Descargar el JSON"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:21
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:23
+msgid "Models"
+msgstr "Modelos"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:24
+msgid "Analysed"
+msgstr "Analizados"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:25
+msgid "Could not be read"
+msgstr "No se han podido leer"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:26
+msgid "Waiting for analysis"
+msgstr "Pendientes de análisis"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:37
+msgid "Least"
+msgstr "Mínimo"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:37
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:61
+msgid "Median"
+msgstr "Mediana"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:37
+msgid "Most"
+msgstr "Máximo"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:37
+msgid "Total"
+msgstr "Total"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:40
+msgid "Features"
+msgstr "Características"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:41
+msgid "Leaf features"
+msgstr "Características hoja"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:44
+msgid "Groups"
+msgstr "Grupos"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:65
+msgid "Total variability"
+msgstr "Variabilidad total"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:66
+msgid "Homogeneity"
+msgstr "Homogeneidad"
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_panel.html:5
+msgid "FM Fact Label of the open model"
+msgstr "FM Fact Label del modelo abierto"
+

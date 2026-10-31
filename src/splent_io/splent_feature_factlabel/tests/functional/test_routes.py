@@ -1,5 +1,7 @@
 """Functional tests for splent_feature_factlabel: the label route and its
-panel in the file workbench."""
+view in the file workbench."""
+
+import re
 
 PIZZA = "features\n    Pizza\n        optional\n            Cheese\n"
 
@@ -61,9 +63,24 @@ def test_the_workbench_shows_the_panel(
     content = test_client.get(f"/hubfiles/{file_id}/workbench-content").get_json()
 
     assert 'data-panel-key="factlabel"' in body
-    # Beside the file's panel, whose key is its one file type's (uvl in a
-    # hub of UVL models, hubfile's default in an app without uvl).
-    assert f'class="col-lg-7 col-12 workbench-{_panel_key(test_client)}-row"' in body
+    # A tab beside the code, whose view is keyed by its one file type (uvl
+    # in a hub of UVL models, hubfile's default in an app without uvl); the
+    # label's view hidden until its tab is chosen, the width of the
+    # workbench, with its buttons beside the tabs.
+    assert re.search(r'role="tab" id="workbench-tab-factlabel"[^>]*>Fact label<', body)
+    assert (
+        f'id="workbench-view-code" data-panel-key="{_panel_key(test_client)}"' in body
+    )
+    assert re.search(
+        r'role="tabpanel" id="workbench-view-factlabel"[^>]*data-panel-key="factlabel"'
+        r'[^>]*hidden>\s*<div id="FMFactLabelWrapper"',
+        body,
+    )
+    assert re.search(
+        r'data-workbench-view-actions="factlabel" hidden>.*?id="workbench-factlabel-download"',
+        body,
+        re.S,
+    )
     assert 'id="metricModal"' in body
     assert "factlabel.bundle.js" in body and "factlabel.css" in body
     # d3 and the title's face ship with the bundle (SD-01), from no CDN.
@@ -84,7 +101,7 @@ def test_the_panel_shows_the_feature_s_own_logo(
     body = test_client.get("/doi/10.1234/test1/").data.decode()
     response = test_client.get(logo)
 
-    assert body.count(f'src="{logo}') == 2  # the header and "Open with"
+    assert body.count(f'src="{logo}') == 1  # "Open with"
     assert "media/logos/factlabel_logo.svg" not in body
     assert response.status_code == 200
     assert response.mimetype == "image/svg+xml"
@@ -97,9 +114,9 @@ def test_the_panel_s_icon_buttons_say_what_they_do(
 
     body = test_client.get("/doi/10.1234/test1/").data.decode()
 
-    for label in ("Collapse / expand", "Display options", "Download SVG"):
+    for label in ("Display options", "Download SVG"):
         assert f'aria-label="{label}"' in body
-    for icon in ("chevron-down", "settings", "download", "copy"):
+    for icon in ("settings", "download", "copy"):
         assert f"splent-icon-{icon}" in body
     assert 'class="btn-close" data-bs-dismiss="modal" aria-label="Close"' in body
     assert 'id="copyButton"' in body and "btn-outline-primary" in body

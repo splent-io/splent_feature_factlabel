@@ -1,0 +1,33 @@
+{# The buttons of the Fact label while its tab is open (hubfile.workbench.views):
+   how much it shows, its SVG, and the label in the FactLabel app. #}
+<div class="dropdown">
+    <button type="button" class="btn btn-sm btn-light hubfile-icon-btn"
+            data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"
+            title="{{ _('Display options') }}" aria-label="{{ _('Display options') }}">
+        {{ icon('settings', size=16) }}
+    </button>
+    <div class="dropdown-menu dropdown-menu-end p-3 factlabel-options">
+        <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="collapseZeroValues" checked>
+            <label class="form-check-label" for="collapseZeroValues">{{ _('Collapse zero values') }}</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="collapseSubProperties" checked>
+            <label class="form-check-label" for="collapseSubProperties">{{ _('Collapse sub-properties') }}</label>
+        </div>
+    </div>
+</div>
+<button type="button" id="workbench-factlabel-download" class="btn btn-sm btn-light hubfile-icon-btn"
+        data-bs-toggle="tooltip" title="{{ _('Download SVG') }}" aria-label="{{ _('Download SVG') }}">
+    {{ icon('download', size=16) }}
+</button>
+<a href="{% if selected_file %}{{ factlabel_url(selected_file) }}{% else %}#{% endif %}"
+   id="workbench-factlabel-external"
+   data-workbench-href="factlabel_external_url"
+   target="_blank" rel="noopener"
+   class="btn btn-sm btn-light d-inline-flex align-items-center"
+   data-bs-toggle="tooltip" title="{{ _('Open the label in the FactLabel app, in a new tab') }}">
+    <span class="me-2">{{ _('Open with') }}</span>
+    <img src="{{ url_for('factlabel.assets', subfolder='vendor', filename='fmfactlabel/factlabel_logo.svg') }}"
+         alt="FM Fact Label" class="workbench-brand-logo" height="14">
+</a>

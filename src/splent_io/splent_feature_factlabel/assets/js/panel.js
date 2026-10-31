@@ -1,9 +1,10 @@
-// The FM Fact Label panel of the file workbench (hooks/factlabel_panel.html):
-// it draws the label of the open model when the workbench sends its content
-// (hubfile's workbench:loading, workbench:content and workbench:panel-toggled
-// events) and downloads it as an SVG. It was the inline script of
-// hooks/factlabel_scripts.html; the bundle is classic and loads where that
-// script was, after hubfile's workbench script.
+// The FM Fact Label of the open model, a view of the file workbench
+// (hooks/factlabel_panel.html, a tab beside the model's code): it draws the
+// label of the open model when the workbench sends its content (hubfile's
+// workbench:loading and workbench:content events), once its tab is open
+// (workbench:view-shown), since a label is measured as it is drawn and a
+// closed tab has no size; and it downloads the label as an SVG. The bundle
+// is classic and loads after hubfile's workbench bundle.
 //
 // d3 and the title's face, Libre Franklin Black (@fontsource/libre-franklin,
 // OFL-1.1), are npm dependencies the bundle ships: the face is declared in
@@ -11,6 +12,8 @@
 import * as d3 from "d3";
 import "@fontsource/libre-franklin/900.css";
 import TITLE_FONT from "@fontsource/libre-franklin/files/libre-franklin-latin-900-normal.woff2";
+
+import "../css/panel.css";
 
 import { drawFMFactLabel } from "./scripts.js";
 
@@ -25,15 +28,6 @@ function setFactLabelLoading(loading) {
 }
 
 // ---------- FactLabel ----------
-function renderFactLabelForCurrentFile() {
-    if (!currentFileId()) return;
-    setFactLabelLoading(true);
-    fetch(`/factlabel/view/${currentFileId()}`)
-        .then(r => r.json())
-        .then(data => renderFactLabelContent(data.success ? data.content : null, !!data.success))
-        .catch(() => renderFactLabelContent(null, false));
-}
-
 function renderFactLabelContent(content, ready) {
     const svgEl = document.getElementById('FMFactLabelChart');
     if (!svgEl) return;
@@ -63,16 +57,20 @@ function renderFactLabelContent(content, ready) {
 
 // drawFMFactLabel hard-codes pixel width/height on the SVG, which leaves huge
 // empty space in wide columns and/or forces an inner scroll. Convert those
-// dimensions into a viewBox so the SVG scales with CSS, cap max-width at the
-// natural width, and re-measure the content's bounding box on every
-// collapse/expand so the container tracks the actual rendered height instead
-// of reserving the fully-expanded height up front.
+// dimensions into a viewBox so the SVG scales with CSS, let it grow up to a
+// third over its natural width (the view is the workbench's width, and the
+// label's small print reads better a little larger), and re-measure the
+// content's bounding box on every collapse/expand so the container tracks
+// the actual rendered height instead of reserving the fully-expanded height
+// up front.
+const LABEL_GROWTH = 1.35;
+
 function makeFactLabelResponsive(svgEl) {
     const w = parseFloat(svgEl.getAttribute('width'));
     if (!w) return;
     svgEl.removeAttribute('width');
     svgEl.removeAttribute('height');
-    svgEl.style.maxWidth = `${w}px`;
+    svgEl.style.maxWidth = `${Math.round(w * LABEL_GROWTH)}px`;
 
     let rafId = 0;
     const refit = () => {
@@ -146,16 +144,34 @@ function downloadFactLabelSvg() {
     URL.revokeObjectURL(url);
 }
 
+// The content of the open model, drawn once the tab shows it.
+let pending = null;
+
+const isShown = () => {
+    const view = document.getElementById('FMFactLabelWrapper');
+    return Boolean(view && view.getClientRects().length);
+};
+
+function drawPending() {
+    if (!pending || pending.fileId !== currentFileId()) return;
+    const { data } = pending;
+    pending = null;
+    if (!data) {
+        setFactLabelLoading(false);
+        return;
+    }
+    renderFactLabelContent(data.factlabel, data.factlabel_ready);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const dlBtn = document.getElementById('workbench-factlabel-download');
     if (dlBtn) dlBtn.addEventListener('click', downloadFactLabelSvg);
 });
 document.addEventListener('workbench:loading', () => setFactLabelLoading(true));
 document.addEventListener('workbench:content', (e) => {
-    const data = e.detail.data;
-    if (!data) { setFactLabelLoading(false); return; }
-    renderFactLabelContent(data.factlabel, data.factlabel_ready);
+    pending = { fileId: e.detail.fileId, data: e.detail.data };
+    if (isShown()) drawPending();
 });
-document.addEventListener('workbench:panel-toggled', (e) => {
-    if (e.detail.key === 'factlabel' && !e.detail.collapsed) setTimeout(renderFactLabelForCurrentFile, 0);
+document.addEventListener('workbench:view-shown', (e) => {
+    if (e.detail.key === 'factlabel') drawPending();
 });

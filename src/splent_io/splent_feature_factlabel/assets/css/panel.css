@@ -1,0 +1,39 @@
+/* The FM Fact Label of the open model, a view of hubfile's file workbench
+ * (templates/hooks/factlabel_panel.html), bundled into
+ * assets/dist/factlabel.css. The label is an SVG that scales with the view
+ * through its viewBox (assets/js/panel.js), as wide as it is drawn at most,
+ * and centred in the workbench. */
+
+.factlabel-view {
+    position: relative;
+    width: 100%;
+}
+
+#FMFactLabelChart {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.factlabel-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-width: 32rem;
+    margin: 0 auto;
+    padding: 0.5rem 0;
+}
+
+.factlabel-skeleton .skeleton-line:nth-child(1) { width: 50%; }
+.factlabel-skeleton .skeleton-line:nth-child(2) { width: 80%; }
+.factlabel-skeleton .skeleton-line:nth-child(3) { width: 65%; }
+.factlabel-skeleton .skeleton-block:nth-child(4) { height: 140px; }
+.factlabel-skeleton .skeleton-line:nth-child(5) { width: 70%; }
+.factlabel-skeleton .skeleton-line:nth-child(6) { width: 55%; }
+.factlabel-skeleton .skeleton-block:nth-child(7) { height: 100px; }
+
+.factlabel-options {
+    min-width: 15rem;
+}
