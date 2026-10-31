@@ -16,6 +16,28 @@ def features_of(hubfile) -> int:
     return (metrics.features or 0) if metrics else 0
 
 
+def features_of_batch(hubfiles: list) -> list[int]:
+    """features_of each of ``hubfiles``, in order, read with one query: one
+    per file took four minutes to index uvlhub.io's 16,634 files."""
+    metrics = _metrics_of([hubfile.id for hubfile in hubfiles])
+    return [
+        (metrics[hubfile.id].features or 0) if hubfile.id in metrics else 0
+        for hubfile in hubfiles
+    ]
+
+
+def features_in_batch(datasets: list) -> list[int]:
+    """features_in each of ``datasets``, in order, read with one query."""
+    files = {
+        dataset.id: [hubfile.id for hubfile in dataset.files()] for dataset in datasets
+    }
+    metrics = _metrics_of([i for ids in files.values() for i in ids])
+    return [
+        int(sum((metrics[i].features or 0) for i in files[dataset.id] if i in metrics))
+        for dataset in datasets
+    ]
+
+
 def features_in(dataset) -> int:
     """The features of every model of a dataset, added up."""
     ids = [hubfile.id for hubfile in dataset.files()]

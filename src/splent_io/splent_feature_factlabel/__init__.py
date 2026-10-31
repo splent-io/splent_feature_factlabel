@@ -43,10 +43,10 @@ def _register_facets():
     from splent_io.splent_feature_factlabel import facets
 
     register_search_field(
-        "dataset", "number_of_features", integer(), value=facets.features_in
+        "dataset", "number_of_features", integer(), batch=facets.features_in_batch
     )
     register_search_field(
-        "hubfile", "number_of_features", integer(), value=facets.features_of
+        "hubfile", "number_of_features", integer(), batch=facets.features_of_batch
     )
 
     kinds = {
