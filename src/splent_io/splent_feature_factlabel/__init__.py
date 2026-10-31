@@ -76,7 +76,7 @@ def _register_facets():
         kind=TERMS,
         group=language,
         order=100,
-        labels={k: _l(v) for k, v in facets.LEVELS.items()},
+        labels=facets.LEVELS,
         help=_l("The UVL levels a model uses, or a dataset's models."),
     )
     register_search_facet(
@@ -110,7 +110,7 @@ def _register_facets():
         kind=TERMS,
         group=structure,
         order=127,
-        labels={k: _l(v) for k, v in facets.GROUPS.items()},
+        labels=facets.GROUPS,
     )
     register_search_facet(
         "satisfiable",

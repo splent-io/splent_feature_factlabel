@@ -2,6 +2,7 @@
 (explore's facet registry, which __init__.py fills when the product has
 explore): the metric the full fact label materialises (HubfileMetrics)."""
 
+from flask_babel import lazy_gettext as _l
 from sqlalchemy import func
 
 from splent_framework.db import db
@@ -41,19 +42,19 @@ def features_in(dataset) -> int:
 
 #: The UVL language levels, as the fact label's metrics show them used.
 LEVELS = {
-    "boolean": "Boolean",
-    "group_cardinality": "Boolean, group cardinality",
-    "arithmetic": "Arithmetic",
-    "feature_cardinality": "Arithmetic, feature cardinality",
-    "aggregate": "Arithmetic, aggregate functions",
-    "type": "Type",
+    "boolean": _l("Boolean"),
+    "group_cardinality": _l("Boolean, group cardinality"),
+    "arithmetic": _l("Arithmetic"),
+    "feature_cardinality": _l("Arithmetic, feature cardinality"),
+    "aggregate": _l("Arithmetic, aggregate functions"),
+    "type": _l("Type"),
 }
 
 #: The kinds of group a model has.
 GROUPS = {
-    "alternative": "Alternative",
-    "or": "Or",
-    "cardinality": "Group cardinality",
+    "alternative": _l("Alternative"),
+    "or": _l("Or"),
+    "cardinality": _l("Group cardinality"),
 }
 
 

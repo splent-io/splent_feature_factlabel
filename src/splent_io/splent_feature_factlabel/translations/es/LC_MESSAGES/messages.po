@@ -1,0 +1,128 @@
+# Spanish translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-10-31 11:24+0000\n"
+"PO-Revision-Date: 2026-10-31 11:23+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:68
+msgid "UVL language"
+msgstr "Lenguaje UVL"
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:69
+msgid "Size and structure"
+msgstr "Tamaño y estructura"
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:70
+msgid "Analysis"
+msgstr "Análisis"
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:71
+msgid "Variability"
+msgstr "Variabilidad"
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:74
+msgid "Language level"
+msgstr "Nivel del lenguaje"
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:80
+msgid "The UVL levels a model uses, or a dataset's models."
+msgstr "Los niveles de UVL que usa un modelo, o los modelos de un dataset."
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:84
+msgid "Number of features"
+msgstr "Número de features"
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:92
+msgid "Cross-tree constraints"
+msgstr "Restricciones cross-tree"
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:100
+msgid "Depth of the tree"
+msgstr "Profundidad del árbol"
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:108
+msgid "Kinds of group"
+msgstr "Tipos de grupo"
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:117
+msgid "Satisfiable"
+msgstr "Satisfacible"
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:125
+msgid "With dead features"
+msgstr "Con features muertas"
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:133
+msgid "With false optional features"
+msgstr "Con features falsas opcionales"
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:141
+msgid "Configurations"
+msgstr "Configuraciones"
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:155
+msgid "More than 10¹²"
+msgstr "Más de 10¹²"
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:160
+msgid "Total variability (%)"
+msgstr "Variabilidad total (%)"
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:169
+msgid "Homogeneity (%)"
+msgstr "Homogeneidad (%)"
+
+#: src/splent_io/splent_feature_factlabel/dashboard.py:376
+msgid "Corpus metrics"
+msgstr "Métricas del corpus"
+
+#: src/splent_io/splent_feature_factlabel/facets.py:45
+msgid "Boolean"
+msgstr "Booleano"
+
+#: src/splent_io/splent_feature_factlabel/facets.py:46
+msgid "Boolean, group cardinality"
+msgstr "Booleano, cardinalidad de grupo"
+
+#: src/splent_io/splent_feature_factlabel/facets.py:47
+msgid "Arithmetic"
+msgstr "Aritmético"
+
+#: src/splent_io/splent_feature_factlabel/facets.py:48
+msgid "Arithmetic, feature cardinality"
+msgstr "Aritmético, cardinalidad de feature"
+
+#: src/splent_io/splent_feature_factlabel/facets.py:49
+msgid "Arithmetic, aggregate functions"
+msgstr "Aritmético, funciones de agregación"
+
+#: src/splent_io/splent_feature_factlabel/facets.py:50
+msgid "Type"
+msgstr "Tipos"
+
+#: src/splent_io/splent_feature_factlabel/facets.py:55
+msgid "Alternative"
+msgstr "Alternativo"
+
+#: src/splent_io/splent_feature_factlabel/facets.py:56
+msgid "Or"
+msgstr "Or"
+
+#: src/splent_io/splent_feature_factlabel/facets.py:57
+msgid "Group cardinality"
+msgstr "Cardinalidad de grupo"
+
