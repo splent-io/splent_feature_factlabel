@@ -19,22 +19,27 @@ def init_feature(app):
 
 
 def _register_facets():
-    """What explore's page can narrow by: the number of features of a
-    dataset's models, and of each model. explore is optional, and a release
-    of it older than its facet registry (0.4.0) read the metrics itself."""
-    try:
-        explore = importlib.import_module("splent_io.splent_feature_explore.facets")
-    except ImportError:
-        return
+    """What the search narrows by (the framework's search registry, which
+    explore and the search feature read): the number of features of each
+    model, and of a dataset's models together."""
+    from splent_framework.search import (
+        RANGE,
+        integer,
+        register_search_facet,
+        register_search_field,
+    )
+
     from splent_io.splent_feature_factlabel.facets import features_in, features_of
 
-    explore.register_facet(
+    register_search_field("dataset", "number_of_features", integer(), value=features_in)
+    register_search_field("hubfile", "number_of_features", integer(), value=features_of)
+    register_search_facet(
         "features",
         _l("Number of features"),
         field="number_of_features",
-        dataset_value=features_in,
-        hubfile_value=features_of,
-        order=10,
+        kind=RANGE,
+        group=_l("Models"),
+        order=110,
     )
 
 
