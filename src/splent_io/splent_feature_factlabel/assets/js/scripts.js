@@ -270,6 +270,9 @@ var titleSize = title.node().getBBox();
 }
 
 function addMetadata(element, key, value) {
+   // The key is drawn in bold, so it is measured in bold: measured plain,
+   // a long one ("Language level:") ran into its value.
+   const keyWidth = textSize(key, DESCRIPTION_FONT_FAMILY, DESCRIPTION_FONT_SIZE, "bold").width;
    element.append("text")
       .text(key)
       .attr("x", function (d) { return x(PROPERTY_INDENTATION * 3) })
@@ -279,11 +282,11 @@ function addMetadata(element, key, value) {
       .attr("font-weight", "bold");
    element.append("text")
       .text(value)
-      .attr("x", function (d) { return x(6 * PROPERTY_INDENTATION + textSize(key, DESCRIPTION_FONT_FAMILY, DESCRIPTION_FONT_SIZE).width); })
+      .attr("x", function (d) { return x(6 * PROPERTY_INDENTATION + keyWidth); })
       .attr("font-family", DESCRIPTION_FONT_FAMILY)
       .attr("font-size", DESCRIPTION_FONT_SIZE)
       .attr("fill", "currentColor")
-      .call(wrap, maxWidth - (6 * PROPERTY_INDENTATION + textSize(key, DESCRIPTION_FONT_FAMILY, DESCRIPTION_FONT_SIZE).width));
+      .call(wrap, maxWidth - (6 * PROPERTY_INDENTATION + keyWidth));
 }
 
 function updateProperties(data, id) {
