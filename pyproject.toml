@@ -51,7 +51,7 @@ pending = { usage = "", help = "Show how many hubfiles are missing FactLabels." 
 [tool.splent.contract.requires]
 features = ["dataset>=0.4.0", "hubfile>=0.13.0"]
 features_optional = ["explore>=0.4.0", "statistics"]
-env_vars = []
+env_vars = ["FACTLABEL_ANALYSIS_MEMORY_MB", "FACTLABEL_ANALYSIS_TIMEOUT"]
 signals  = ["hubfile-created"]
 
 [tool.splent.contract.extensible]
@@ -72,3 +72,9 @@ bundled  = { "@fontsource/libre-franklin" = "5.3.0 OFL-1.1", "d3" = "7.9.0 ISC",
 manifest_sha256 = "e87317491c8956450d104ae68499f8a08d654889aff7c0947167554c9fe99e30"
 
 [tool.splent.config]
+FACTLABEL_ANALYSIS_TIMEOUT = 300
+FACTLABEL_ANALYSIS_MEMORY_MB = 1536
+
+[tool.splent.config_schema]
+FACTLABEL_ANALYSIS_TIMEOUT = { type = "int", min = 10, bind = "deploy", help = "Seconds one model's analysis may take before it is recorded as too slow to analyse." }
+FACTLABEL_ANALYSIS_MEMORY_MB = { type = "int", min = 128, bind = "deploy", help = "Megabytes one model's analysis may use before it is recorded as too large to analyse." }

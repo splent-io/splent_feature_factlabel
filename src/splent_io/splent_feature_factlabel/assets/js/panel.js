@@ -28,7 +28,7 @@ function setFactLabelLoading(loading) {
 }
 
 // ---------- FactLabel ----------
-function renderFactLabelContent(content, ready) {
+function renderFactLabelContent(content, ready, unreadable) {
     const svgEl = document.getElementById('FMFactLabelChart');
     if (!svgEl) return;
     setFactLabelLoading(false);
@@ -51,7 +51,9 @@ function renderFactLabelContent(content, ready) {
           .attr('x', '50%').attr('y', '50%')
           .attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
           .attr('font-size', '14px').attr('fill', '#999')
-          .text(ready ? 'Empty FactLabel' : 'FactLabel not yet available');
+          .text(unreadable
+              ? 'This model is too large or too slow to analyse'
+              : (ready ? 'Empty FactLabel' : 'FactLabel not yet available'));
     }
 }
 
@@ -160,7 +162,7 @@ function drawPending() {
         setFactLabelLoading(false);
         return;
     }
-    renderFactLabelContent(data.factlabel, data.factlabel_ready);
+    renderFactLabelContent(data.factlabel, data.factlabel_ready, data.factlabel_unreadable);
 }
 
 document.addEventListener('DOMContentLoaded', () => {

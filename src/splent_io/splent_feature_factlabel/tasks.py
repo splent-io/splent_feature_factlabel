@@ -6,7 +6,9 @@ import logging
 from sqlalchemy.exc import IntegrityError
 
 from splent_framework.db import db
+from splent_framework.tasks.isolated import IsolatedFailed
 
+from splent_io.splent_feature_factlabel.analysis import unreadable
 from splent_io.splent_feature_factlabel.models import FactLabel
 from splent_io.splent_feature_factlabel.services import FactlabelService
 from splent_io.splent_feature_hubfile.models import Hubfile
@@ -52,9 +54,16 @@ def compute_factlabel(hubfile_id: int, light_fact_label: bool = False):
             logger.warning(f"[FACTLABEL] Hubfile {hubfile_id} not found")
             return
 
-        content = FactlabelService().get_characterization(
-            hubfile, light_fact_label=light_fact_label
-        )
+        try:
+            content = FactlabelService().get_characterization(
+                hubfile, light_fact_label=light_fact_label
+            )
+        except IsolatedFailed as error:
+            # Too big or too slow to analyse: recorded, so the label says so
+            # instead of waiting, and no task tries it again.
+            logger.warning("[FACTLABEL] Hubfile %s not analysed: %s", hubfile_id, error)
+            _store(hubfile_id, json.dumps(unreadable(type(error).__name__)))
+            return
         _store(hubfile_id, json.dumps(content))
         logger.info(
             f"[FACTLABEL] FactLabel computed and stored for Hubfile {hubfile_id}"

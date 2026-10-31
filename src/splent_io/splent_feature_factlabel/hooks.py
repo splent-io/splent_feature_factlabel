@@ -35,6 +35,7 @@ def view(selected_file):
 
 
 def workbench_content(hubfile):
+    from splent_io.splent_feature_factlabel.analysis import is_unreadable
     from splent_io.splent_feature_factlabel.services import FactlabelService
 
     factlabel = None
@@ -44,9 +45,13 @@ def workbench_content(hubfile):
             factlabel = json.loads(stored.factlabel_json)
         except Exception:
             factlabel = None
+    unreadable = is_unreadable(factlabel)
+    if unreadable:
+        factlabel = None
     return {
         "factlabel": factlabel,
         "factlabel_ready": factlabel is not None,
+        "factlabel_unreadable": unreadable,
         "factlabel_external_url": FactlabelService.external_url(hubfile),
     }
 

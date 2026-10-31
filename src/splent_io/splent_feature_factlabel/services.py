@@ -4,9 +4,12 @@ import threading
 from typing import Any
 
 from bs4 import BeautifulSoup
-from fmfactlabel import FMCharacterization
+
+from flask import current_app
+from splent_framework.tasks.isolated import run_isolated
 
 from splent_io.splent_feature_factlabel import _flamapy_patches
+from splent_io.splent_feature_factlabel.analysis import characterize, is_unreadable
 from splent_io.splent_feature_hubfile.models import Hubfile
 from splent_io.splent_feature_hubfile.repositories import HubfileViewRecordRepository
 from splent_io.splent_feature_hubfile.storage import StorageService
@@ -17,10 +20,8 @@ logger = logging.getLogger(__name__)
 # before any characterization runs (the web app and any worker import this).
 _flamapy_patches.apply()
 
-# The characterization builds BDDs with CUDD, whose manager the process
-# shares: two threads at once mix nodes of different managers and fail with
-# "u.manager != self.manager". Background tasks run in threads (hubfile's
-# run_task), so the computation goes one at a time.
+# One analysis at a time: each runs in a child process that may take
+# FACTLABEL_ANALYSIS_MEMORY_MB, and a pool of tasks would add them up.
 _ANALYSIS_LOCK = threading.Lock()
 
 
@@ -55,9 +56,12 @@ class FactlabelService:
         if not factlabel or not factlabel.factlabel_json:
             raise FactlabelNotReady("FactLabel not ready yet")
         try:
-            return json.loads(factlabel.factlabel_json)
+            label = json.loads(factlabel.factlabel_json)
         except (ValueError, TypeError):
             raise InvalidFactlabel("Invalid FactLabel JSON in DB")
+        if is_unreadable(label):
+            raise InvalidFactlabel("The model could not be analysed")
+        return label
 
     def record_view(self, hubfile: Hubfile, user_cookie: str) -> None:
         if not self.view_record_repository.the_record_exists(hubfile, user_cookie):
@@ -69,24 +73,30 @@ class FactlabelService:
         dataset_metadata = hubfile.get_dataset().get_zenodo_metadata()
         logger.info(f"dataset_metadata: {dataset_metadata}")
 
-        # The model as hubfile's storage hands it over: a path on this
-        # machine, which a remote store downloads to first.
-        with _ANALYSIS_LOCK, StorageService().local_file(hubfile) as path:
-            characterization = FMCharacterization.from_path(
-                path, light_fact_label=light_fact_label
-            )
-        characterization.metadata.name = hubfile.name
-
         # Flatten the HTML description into a single clean line.
         html = dataset_metadata.get("description") or ""
-        characterization.metadata.description = " ".join(
-            BeautifulSoup(html, "html.parser").get_text().split()
-        )
-
-        characterization.metadata.author = dataset_metadata.get("authors")
-        characterization.metadata.year = dataset_metadata.get("year")
-        characterization.metadata.tags = dataset_metadata.get("tags")
-        characterization.metadata.reference = dataset_metadata.get("doi")
-        characterization.metadata.domains = dataset_metadata.get("domain")
-
-        return characterization.to_json()
+        metadata = {
+            "name": hubfile.name,
+            "description": " ".join(
+                BeautifulSoup(html, "html.parser").get_text().split()
+            ),
+            "author": dataset_metadata.get("authors"),
+            "year": dataset_metadata.get("year"),
+            "tags": dataset_metadata.get("tags"),
+            "reference": dataset_metadata.get("doi"),
+            "domains": dataset_metadata.get("domain"),
+        }
+        # The model as hubfile's storage hands it over: a path on this
+        # machine, which a remote store downloads to first. The analysis runs
+        # in a child with a time and a memory limit (analysis.py), one at a
+        # time so the children of a pool of tasks do not add up.
+        config = current_app.config
+        with _ANALYSIS_LOCK, StorageService().readable_file(hubfile) as path:
+            return run_isolated(
+                characterize,
+                path,
+                light_fact_label,
+                metadata,
+                timeout=int(config.get("FACTLABEL_ANALYSIS_TIMEOUT") or 300),
+                memory_mb=int(config.get("FACTLABEL_ANALYSIS_MEMORY_MB") or 1536),
+            )
