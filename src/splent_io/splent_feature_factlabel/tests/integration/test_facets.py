@@ -1,7 +1,6 @@
 """The number of features of a model, which explore's search narrows by
 when the product has explore (its facet registry)."""
 
-import pytest
 from splent_framework.db import db
 
 from splent_io.splent_feature_factlabel.facets import features_in, features_of
@@ -43,15 +42,14 @@ def test_a_model_without_its_metrics_counts_none(
     assert features_in(dataset) == 0
 
 
-def test_explore_offers_the_facet_when_the_product_has_it(test_app):
-    if "explore" not in test_app.blueprints:
-        pytest.skip("the product has no explore")
-    facets = pytest.importorskip("splent_io.splent_feature_explore.facets")
-    if not hasattr(facets, "get_facet"):
-        pytest.skip("this explore has no facet registry")
+def test_the_search_offers_the_facet(test_app):
+    """The number of features is a field of the datasets' and the files'
+    documents and a facet of the framework's search, which explore draws."""
+    from splent_framework.search import get_search_facet, get_search_fields
 
-    facet = facets.get_facet("features")
+    facet = get_search_facet("features")
 
-    assert facet.field == "number_of_features"
-    assert facet.dataset_value is features_in
-    assert facet.hubfile_value is features_of
+    assert facet is not None and facet.field == "number_of_features"
+    assert "number_of_features" in get_search_fields("dataset")
+    assert "number_of_features" in get_search_fields("hubfile")
+    assert get_search_facet("uvl_level").kind == "terms"
