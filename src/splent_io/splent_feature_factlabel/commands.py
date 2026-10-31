@@ -50,7 +50,7 @@ def generate(force, light, timeout):
             click.style(f"✅ Cleared FactLabels for {updated} hubfiles.", fg="yellow")
         )
 
-        hubfiles = Hubfile.query.all()
+        hubfiles = Hubfile.query.order_by(Hubfile.size, Hubfile.id).all()
         click.echo(
             click.style(
                 f"🔄 Regenerating FactLabels for {len(hubfiles)} hubfiles.", fg="cyan"
@@ -63,6 +63,7 @@ def generate(force, light, timeout):
         hubfiles = (
             Hubfile.query.outerjoin(FactLabel, FactLabel.hubfile_id == Hubfile.id)
             .filter((FactLabel.hubfile_id.is_(None)) | (FactLabel.factlabel_json == ""))
+            .order_by(Hubfile.size, Hubfile.id)
             .all()
         )
 
