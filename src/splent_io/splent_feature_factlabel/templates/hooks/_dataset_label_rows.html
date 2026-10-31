@@ -1,0 +1,13 @@
+{#- One figure of a dataset's fact label: least, median, most and total of
+    its models (a depth has no total). -#}
+{% macro spread_row(name, spread) %}
+{% if spread %}
+<tr>
+  <th scope="row">{{ name }}</th>
+  <td class="text-end">{{ spread.min | round(0) | int }}</td>
+  <td class="text-end">{{ spread.median | round(1) | replace('.0', '') }}</td>
+  <td class="text-end">{{ spread.max | round(0) | int }}</td>
+  <td class="text-end">{{ spread.total | int if spread.total is defined else '' }}</td>
+</tr>
+{% endif %}
+{% endmacro %}

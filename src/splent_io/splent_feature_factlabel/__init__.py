@@ -14,6 +14,10 @@ def init_feature(app):
     # The FactLabel URL is a UVL-domain concern; expose it to templates without
     # the generic hubfile model knowing about it.
     app.add_template_global(FactlabelService.external_url, name="factlabel_url")
+    # A number of configurations in the dataset's fact label (1.3 × 10¹²).
+    from splent_io.splent_feature_factlabel.dataset_label import format_configurations
+
+    app.add_template_filter(format_configurations, "configurations")
     _register_facets()
     _register_dashboard()
 

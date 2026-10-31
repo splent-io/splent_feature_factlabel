@@ -46,6 +46,25 @@ def scripts(dataset):
     )
 
 
+def dataset_section(dataset):
+    """The fact label of the whole dataset, under its files, once one of its
+    models has been analysed (dataset_label.py)."""
+    from splent_io.splent_feature_factlabel.dataset_label import label_of
+
+    label = label_of(dataset)
+    if label is None:
+        return ""
+    from splent_io.splent_feature_factlabel.facets import LEVELS
+
+    return render_template(
+        "hooks/factlabel_dataset_section.html",
+        label=label,
+        dataset=dataset,
+        language_names=LEVELS,
+    )
+
+
 register_template_hook("hubfile.workbench.side_panel", side_panel)
+register_template_hook("dataset.view.sections", dataset_section)
 register_template_hook("hubfile.workbench.content", workbench_content)
 register_template_hook("dataset.view.scripts", scripts, order=110)

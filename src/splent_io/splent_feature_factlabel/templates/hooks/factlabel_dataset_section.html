@@ -1,0 +1,71 @@
+{#- The fact label of the whole dataset (dataset_label.py), under its files
+    (dataset.view.sections): what the labels of its models say together, in
+    the look of a label, and its JSON. -#}
+{% from "hooks/_dataset_label_rows.html" import spread_row with context %}
+<link rel="stylesheet" href="{{ url_for('factlabel.assets', subfolder='css', filename='dataset_label.css') }}">
+<section class="card mt-4 dataset-factlabel" aria-labelledby="dataset-factlabel-title">
+  <div class="card-body">
+    <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
+      <div>
+        <h2 class="dataset-factlabel-title" id="dataset-factlabel-title">{{ _('Dataset fact label') }}</h2>
+        <p class="text-body-secondary small mb-0">{{ _('What the fact labels of its %(n)s models say together.', n=label.models.analysed) }}</p>
+      </div>
+      <a class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1"
+         href="{{ url_for('factlabel.dataset_label', dataset_id=dataset.id, download=1) }}">
+        {{ icon('download', size=16) }}{{ _('Download the JSON') }}
+      </a>
+    </div>
+
+    <div class="dataset-factlabel-grid mt-3">
+      <table class="dataset-factlabel-table">
+        <caption class="visually-hidden">{{ _('Models') }}</caption>
+        <tbody>
+          <tr class="is-thick"><th scope="row">{{ _('Models') }}</th><td colspan="4" class="text-end"><strong>{{ label.models.total }}</strong></td></tr>
+          <tr><th scope="row">{{ _('Analysed') }}</th><td colspan="4" class="text-end">{{ label.models.analysed }}</td></tr>
+          {% if label.models.failed %}<tr><th scope="row">{{ _('Could not be read') }}</th><td colspan="4" class="text-end">{{ label.models.failed }}</td></tr>{% endif %}
+          {% if label.models.pending %}<tr><th scope="row">{{ _('Waiting for analysis') }}</th><td colspan="4" class="text-end">{{ label.models.pending }}</td></tr>{% endif %}
+          <tr class="is-thick"><th scope="row" colspan="5">{{ _('UVL language') }}</th></tr>
+          {% for key, count in label.language.items() %}
+          <tr><th scope="row" class="is-indented">{{ language_names[key] }}</th><td colspan="4" class="text-end">{{ count }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <table class="dataset-factlabel-table">
+        <caption class="visually-hidden">{{ _('Size and structure') }}</caption>
+        <thead>
+          <tr class="is-thick"><th scope="col">{{ _('Size and structure') }}</th><th scope="col" class="text-end">{{ _('Least') }}</th><th scope="col" class="text-end">{{ _('Median') }}</th><th scope="col" class="text-end">{{ _('Most') }}</th><th scope="col" class="text-end">{{ _('Total') }}</th></tr>
+        </thead>
+        <tbody>
+          {{ spread_row(_('Features'), label.size.features) }}
+          {{ spread_row(_('Leaf features'), label.size.leaf_features) }}
+          {{ spread_row(_('Cross-tree constraints'), label.size.cross_tree_constraints) }}
+          {{ spread_row(_('Depth of the tree'), label.size.depth) }}
+          {{ spread_row(_('Groups'), label.size.feature_groups) }}
+        </tbody>
+      </table>
+
+      <table class="dataset-factlabel-table">
+        <caption class="visually-hidden">{{ _('Analysis') }}</caption>
+        <tbody>
+          <tr class="is-thick"><th scope="row" colspan="2">{{ _('Analysis') }}</th></tr>
+          <tr><th scope="row">{{ _('Satisfiable') }}</th><td class="text-end">{{ label.analysis.satisfiable }} / {{ label.analysis.satisfiable + label.analysis.unsatisfiable }}</td></tr>
+          <tr><th scope="row">{{ _('With dead features') }}</th><td class="text-end">{{ label.analysis.with_dead_features }}</td></tr>
+          <tr><th scope="row">{{ _('With false optional features') }}</th><td class="text-end">{{ label.analysis.with_false_optional_features }}</td></tr>
+          {% set conf = label.analysis.configurations %}
+          {% if conf %}
+          {% if conf.min == conf.max %}
+          <tr><th scope="row">{{ _('Configurations') }}</th><td class="text-end">{{ conf.min | configurations }}</td></tr>
+          {% else %}
+          <tr><th scope="row">{{ _('Configurations') }}</th><td class="text-end">{{ conf.min | configurations }} … {{ conf.max | configurations }}</td></tr>
+          <tr><th scope="row" class="is-indented">{{ _('Median') }}</th><td class="text-end">{{ conf.median | configurations }}</td></tr>
+          {% endif %}
+          {% endif %}
+          <tr class="is-thick"><th scope="row" colspan="2">{{ _('Variability') }}</th></tr>
+          {% if label.variability.total_variability %}<tr><th scope="row">{{ _('Total variability') }}</th><td class="text-end">{{ label.variability.total_variability.mean }} %</td></tr>{% endif %}
+          {% if label.variability.homogeneity %}<tr><th scope="row">{{ _('Homogeneity') }}</th><td class="text-end">{{ label.variability.homogeneity.mean }} %</td></tr>{% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

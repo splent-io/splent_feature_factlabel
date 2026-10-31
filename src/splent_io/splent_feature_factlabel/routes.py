@@ -46,3 +46,28 @@ def view_factlabel(file_id):
         response = make_response(response)
         response.set_cookie(VIEW_COOKIE, user_cookie, max_age=VIEW_COOKIE_MAX_AGE)
     return response
+
+
+@factlabel_bp.route("/factlabel/dataset/<int:dataset_id>.json", methods=["GET"])
+def dataset_label(dataset_id):
+    """The fact label of a whole dataset (dataset_label.py), as JSON, for
+    whoever may read the dataset and a 404 for anyone else (DS-2).
+    ?download=1 gives it as a file."""
+    from splent_io.splent_feature_factlabel.dataset_label import label_of
+
+    dataset = service_proxy("DataSetService").get_or_404(dataset_id)
+    dataset_access.readable_or_404(dataset)
+    label = label_of(dataset)
+    if label is None:
+        return jsonify(
+            {
+                "success": False,
+                "error": "No model of this dataset has been analysed yet.",
+            }
+        ), 404
+    response = jsonify(label)
+    if request.args.get("download"):
+        response.headers["Content-Disposition"] = (
+            f'attachment; filename="factlabel_dataset_{dataset_id}.json"'
+        )
+    return response
