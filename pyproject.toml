@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_factlabel"
-version = "0.8.0"
+version = "0.8.1"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "GPL-3.0-or-later"
@@ -49,8 +49,8 @@ metrics-status = { usage = "", help = "Show how many hubfiles have extracted met
 pending = { usage = "", help = "Show how many hubfiles are missing FactLabels." }
 
 [tool.splent.contract.requires]
-features = ["dataset>=0.4.0", "dataset_api", "hubfile>=0.13.0"]
-features_optional = ["explore>=0.4.0", "statistics"]
+features = ["dataset>=0.4.0", "hubfile>=0.13.0"]
+features_optional = ["dataset_api", "explore>=0.4.0", "statistics"]
 env_vars = ["FACTLABEL_ANALYSIS_MEMORY_MB", "FACTLABEL_ANALYSIS_TIMEOUT"]
 signals  = ["hubfile-created"]
 
