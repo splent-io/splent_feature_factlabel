@@ -65,14 +65,14 @@
       "sha384": "OWnZfmEZt0wE8pyVPLQOVK/Bin9beVRkwslDPqBgmEmTcqD+UKBIhLX+vGlwQHvE"
     },
     "factlabel.bundle.js": {
-      "size": 80599,
-      "sha256": "a191258a98735db3306d3990895c8687764bdc79a8ae32ee8e9a7d7d9c4b356e",
-      "sha384": "yfNtmArzArtYxwR+s6jeDv8dqfCe07RHZ3nX8yx0Ngy60hW1dAn1v2CkPvKv4Gld"
+      "size": 80740,
+      "sha256": "e8378e56f7f7a359a8948a249b0a72bdc53a6ee2c69d817247d6069d41444946",
+      "sha384": "ZP0dbM5UbUqUE+3ZacvpotEW8bgcp8hzN+ANPeqd2bx7Y327ixHoPaPFmoxhoBRG"
     },
     "factlabel.css": {
-      "size": 2396,
-      "sha256": "2214e4b3a26b8f8ae021bce06b683b06d8f2bdf6f2dde9a37a735a9f3683222c",
-      "sha384": "fg8pQwHphNXGNwqINdjgEyXIHL5bnYEZ3814XX1nbFEHTYUGCFSZyNTmTp5AM2kz"
+      "size": 3556,
+      "sha256": "a7dd001002a0212c0a029ac315cc0383361720511643a2dded5ab36e742cdf2f",
+      "sha384": "SoqpSdEPQLjDpIJgU3AYdHIevztZLbgcQFBD9yaXc+bS2SR/wZG0V4DJGLIut5jF"
     }
   },
   "bundled": [
@@ -177,9 +177,10 @@
   "provides": {},
   "consumes": {},
   "csp": {},
+  "globals": {},
   "toolchain": {
-    "image": "splent-frontend:992b934de69bfb23",
-    "context": "992b934de69bfb23975584661d2af6f125c97ae54121be996ea10c2b56ac34df",
+    "image": "splent-frontend:2512a81640b5a8ea",
+    "context": "2512a81640b5a8ea1c02ca5c7235e885155c374d80ab86a3b338b6f268a9bf8b",
     "node": "24.22.1",
     "npm": "11.19.1",
     "webpack": "5.112.2"

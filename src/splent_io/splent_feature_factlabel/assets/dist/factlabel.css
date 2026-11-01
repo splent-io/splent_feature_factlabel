@@ -47,3 +47,43 @@
   src: url(assets/libre-franklin-latin-900-normal.aa6ddc140934d566d610.woff2) format('woff2'), url(assets/libre-franklin-latin-900-normal.63c4ca55814e4ce0dc0e.woff) format('woff');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+/* The FM Fact Label of the open model, a view of hubfile's file workbench
+ * (templates/hooks/factlabel_panel.html), bundled into
+ * assets/dist/factlabel.css. The label is an SVG that scales with the view
+ * through its viewBox (assets/js/panel.js), as wide as it is drawn at most,
+ * and centred in the workbench. */
+
+.factlabel-view {
+    position: relative;
+    width: 100%;
+}
+
+#FMFactLabelChart {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.factlabel-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-width: 32rem;
+    margin: 0 auto;
+    padding: 0.5rem 0;
+}
+
+.factlabel-skeleton .skeleton-line:nth-child(1) { width: 50%; }
+.factlabel-skeleton .skeleton-line:nth-child(2) { width: 80%; }
+.factlabel-skeleton .skeleton-line:nth-child(3) { width: 65%; }
+.factlabel-skeleton .skeleton-block:nth-child(4) { height: 140px; }
+.factlabel-skeleton .skeleton-line:nth-child(5) { width: 70%; }
+.factlabel-skeleton .skeleton-line:nth-child(6) { width: 55%; }
+.factlabel-skeleton .skeleton-block:nth-child(7) { height: 100px; }
+
+.factlabel-options {
+    min-width: 15rem;
+}
+

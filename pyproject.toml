@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_factlabel"
-version = "0.7.0"
+version = "0.8.0"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "GPL-3.0-or-later"
@@ -32,7 +32,7 @@ description = "FM Fact Label of every UVL model: computed in the background, sho
 archetype = "full"
 
 [tool.splent.contract.provides]
-routes     = ["/api/v2/datasets/<public_id>/fact-label", "/api/v2/files/<int:file_id>/fact-label", "/factlabel/dataset/<int:dataset_id>.json", "/factlabel/view/<int:file_id>"]
+routes     = ["/factlabel/dataset/<int:dataset_id>.json", "/factlabel/view/<int:file_id>"]
 blueprints = ["factlabel_bp"]
 models     = ["FactLabel", "HubfileMetrics"]
 commands   = ["generate", "metrics-backfill", "metrics-status", "pending"]
@@ -49,8 +49,8 @@ metrics-status = { usage = "", help = "Show how many hubfiles have extracted met
 pending = { usage = "", help = "Show how many hubfiles are missing FactLabels." }
 
 [tool.splent.contract.requires]
-features = ["dataset>=0.4.0", "hubfile>=0.13.0"]
-features_optional = ["dataset_api", "explore>=0.4.0", "statistics"]
+features = ["dataset>=0.4.0", "dataset_api", "hubfile>=0.13.0"]
+features_optional = ["explore>=0.4.0", "statistics"]
 env_vars = ["FACTLABEL_ANALYSIS_MEMORY_MB", "FACTLABEL_ANALYSIS_TIMEOUT"]
 signals  = ["hubfile-created"]
 
@@ -69,7 +69,7 @@ provides = {}
 consumes = {}
 csp      = {}
 bundled  = { "@fontsource/libre-franklin" = "5.3.0 OFL-1.1", "d3" = "7.9.0 ISC", "d3-array" = "3.2.4 ISC", "d3-brush" = "3.0.0 ISC", "d3-color" = "3.1.0 ISC", "d3-dispatch" = "3.0.1 ISC", "d3-ease" = "3.0.1 BSD-3-Clause", "d3-format" = "3.1.2 ISC", "d3-interpolate" = "3.0.1 ISC", "d3-scale" = "4.0.2 ISC", "d3-selection" = "3.0.0 ISC", "d3-timer" = "3.0.1 ISC", "d3-transition" = "3.0.1 ISC", "d3-zoom" = "3.0.0 ISC", "webpack" = "5.112.2 MIT" }
-manifest_sha256 = "e87317491c8956450d104ae68499f8a08d654889aff7c0947167554c9fe99e30"
+manifest_sha256 = "df869e379b1db16ce1394cc5eac994ccd8f05f295e742fc603d187e4f10bf066"
 
 [tool.splent.config]
 FACTLABEL_ANALYSIS_TIMEOUT = 300
