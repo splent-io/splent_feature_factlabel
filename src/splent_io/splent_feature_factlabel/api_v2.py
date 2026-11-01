@@ -20,15 +20,21 @@ from splent_framework.api import Problem, conditional
 from splent_framework.managers.csrf_manager import exempt
 
 from splent_io.splent_feature_dataset.access import DatasetAccessPolicy
-from splent_io.splent_feature_dataset_api.scopes import READ
-from splent_io.splent_feature_dataset_api.v2 import docs as d
-from splent_io.splent_feature_dataset_api.v2.resource import (
-    DATASET,
-    FILE,
-    api_v2,
-    vary,
-)
-from splent_io.splent_feature_dataset_api.v2.schemas import link
+
+# API v2 is dataset_api's, an optional feature: routes.serve_api_v2 imports
+# this module only in a product with it, and the guard tells the contract so.
+try:
+    from splent_io.splent_feature_dataset_api.scopes import READ
+    from splent_io.splent_feature_dataset_api.v2 import docs as d
+    from splent_io.splent_feature_dataset_api.v2.resource import (
+        DATASET,
+        FILE,
+        api_v2,
+        vary,
+    )
+    from splent_io.splent_feature_dataset_api.v2.schemas import link
+except ImportError:
+    pass
 from splent_io.splent_feature_factlabel.dataset_label import SCHEMA, label_of
 from splent_io.splent_feature_factlabel.services import (
     FactlabelNotReady,
