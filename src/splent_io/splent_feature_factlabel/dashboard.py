@@ -342,7 +342,7 @@ class CorpusExport:
             .join(Hubfile, Hubfile.id == HubfileMetrics.hubfile_id)
             .join(DataSet, DataSet.id == Hubfile.dataset_id)
             .join(DSMetaData, DSMetaData.id == DataSet.ds_meta_data_id)
-            .filter(DatasetAccessPolicy.public_clause())
+            .filter(DatasetAccessPolicy.listed_clause())
             .order_by(HubfileMetrics.hubfile_id)
         )
         for metrics, hubfile, dataset, meta in query.yield_per(500):
