@@ -50,7 +50,7 @@ pending = { usage = "", help = "Show how many hubfiles are missing FactLabels." 
 
 [tool.splent.contract.requires]
 features = ["dataset>=0.4.0", "hubfile>=0.13.0"]
-features_optional = ["dataset_api", "explore>=0.4.0", "statistics"]
+features_optional = ["dataset_api", "explore>=0.4.0", "statistics>=0.7.1"]
 env_vars = ["FACTLABEL_ANALYSIS_MEMORY_MB", "FACTLABEL_ANALYSIS_TIMEOUT"]
 signals  = ["hubfile-created"]
 

@@ -59,7 +59,12 @@ def test_the_corpus_counts_the_models_of_the_versions_shown(corpus):
     assert section["satisfiable_count"] == 3 and section["satisfiable_pct"] == 100.0
     assert ["Requires", 3] in section["constraint_types"]
     assert len(section["top_by_features"]) == 3
-    assert section["top_by_features"][0]["value"] == 30
+    top = section["top_by_features"][0]
+    assert top["value"] == 30
+    # The model by its own name, and what it belongs to apart, so that neither
+    # pushes the other out of a row.
+    assert top["title"].endswith(".uvl") and " · " not in top["title"]
+    assert top["detail"]
     assert "secret.uvl" not in json.dumps(section)
     # Plain data, which the dashboard caches as JSON.
     assert json.loads(json.dumps(section)) == section

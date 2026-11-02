@@ -5,13 +5,13 @@
 
 <hr class="my-5">
 
-<div class="d-flex align-items-center justify-content-between mb-4" id="corpus">
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4" id="corpus">
     <h2 class="mb-0">
         {{ icon('cpu', size=24, class_='me-2 text-info') }}
         Corpus characterisation
     </h2>
     <span class="text-muted small">
-        Materialised from fact labels — {{ section.metrics_ok }} of
+        Materialised from fact labels, {{ section.metrics_ok }} of
         {{ section.hubfiles_with_factlabel }} models ({{ section.coverage_pct }}%)
     </span>
 </div>
@@ -127,12 +127,12 @@
 {# Tops by corpus complexity #}
 <div class="row g-4 mb-4">
     <div class="col-lg-4">
-        {{ top_table("Largest models (features)", section.top_by_features, "Features", "text-bg-primary", "hash") }}
+        {{ top_table("Largest models (features)", section.top_by_features, "Features", "text-bg-primary", "hash", name_label="Model") }}
     </div>
     <div class="col-lg-4">
-        {{ top_table("Most constrained models", section.top_by_constraints, "CTCs", "text-bg-danger", "link-2") }}
+        {{ top_table("Most constrained models", section.top_by_constraints, "CTCs", "text-bg-danger", "link-2", name_label="Model") }}
     </div>
     <div class="col-lg-4">
-        {{ top_table("Most configurations", section.top_by_configurations, "Configs", "text-bg-warning", "grid") }}
+        {{ top_table("Most configurations", section.top_by_configurations, "Configs", "text-bg-warning", "grid", name_label="Model") }}
     </div>
 </div>

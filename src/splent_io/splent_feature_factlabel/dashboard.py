@@ -23,7 +23,6 @@ from splent_framework.db import db
 from splent_io.splent_feature_factlabel.models import FactLabel, HubfileMetrics
 
 TOP_N = 10
-TITLE_MAX_LEN = 50
 
 # Log-spaced buckets for size-like quantities (features, constraints): the
 # distribution of FM sizes is heavy-tailed in every corpus paper, so a
@@ -152,8 +151,8 @@ def _shown_hubfiles(context):
 
 
 def _top(column, files, extra_filter=None) -> list[dict]:
-    """The models with the most of ``column``, each named by its dataset's
-    title and its own name, with a link to its dataset."""
+    """The models with the most of ``column``, each named by its own name with
+    its dataset's title under it, and a link to its dataset."""
     from splent_io.splent_feature_dataset.models import DataSet
     from splent_io.splent_feature_hubfile.models import Hubfile
 
@@ -169,14 +168,15 @@ def _top(column, files, extra_filter=None) -> list[dict]:
         query = query.filter(extra_filter)
     rows = []
     for hubfile, dataset, value in query.order_by(column.desc()).limit(TOP_N):
-        title = (dataset.ds_meta_data.title or "")[:TITLE_MAX_LEN]
+        title = dataset.ds_meta_data.title or ""
         try:
             url = dataset.get_uvlhub_doi_path()
         except Exception:
             url = "#"
         rows.append(
             {
-                "title": f"{title} · {hubfile.name}",
+                "title": hubfile.name,
+                "detail": title,
                 "url": url,
                 "value": format_top_value(value),
             }
