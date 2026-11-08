@@ -16,6 +16,9 @@ dependencies = [
     "splent_framework>=1.30.0",
 ]
 
+[tool.uv]
+override-dependencies = ["python-sat>=1.8.dev19"]
+
 [tool.setuptools]
 package-dir = { "" = "src" }
 include-package-data = true
