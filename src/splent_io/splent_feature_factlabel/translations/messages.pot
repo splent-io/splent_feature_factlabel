@@ -1,0 +1,239 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-10-31 15:34+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:72
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:27
+msgid "UVL language"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:73
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:35
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:37
+msgid "Size and structure"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:74
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:49
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:51
+msgid "Analysis"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:75
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:64
+msgid "Variability"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:78
+msgid "Language level"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:84
+msgid "The UVL levels a model uses, or a dataset's models."
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:88
+msgid "Number of features"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:96
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:42
+msgid "Cross-tree constraints"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:104
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:43
+msgid "Depth of the tree"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:112
+msgid "Kinds of group"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:121
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:52
+msgid "Satisfiable"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:129
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:53
+msgid "With dead features"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:137
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:54
+msgid "With false optional features"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:145
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:58
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:60
+msgid "Configurations"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:159
+msgid "More than 10¹²"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:164
+msgid "Total variability (%)"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/__init__.py:173
+msgid "Homogeneity (%)"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/dashboard.py:376
+msgid "Corpus metrics"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/facets.py:45
+msgid "Boolean"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/facets.py:46
+msgid "Boolean, group cardinality"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/facets.py:47
+msgid "Arithmetic"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/facets.py:48
+msgid "Arithmetic, feature cardinality"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/facets.py:49
+msgid "Arithmetic, aggregate functions"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/facets.py:50
+msgid "Type"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/facets.py:55
+msgid "Alternative"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/facets.py:56
+msgid "Or"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/facets.py:57
+msgid "Group cardinality"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/hooks.py:27
+msgid "Fact label"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_actions.html:6
+msgid "Display options"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_actions.html:12
+msgid "Collapse zero values"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_actions.html:16
+msgid "Collapse sub-properties"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_actions.html:21
+msgid "Download SVG"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_actions.html:29
+msgid "Open the label in the FactLabel app, in a new tab"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_actions.html:30
+msgid "Open with"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:10
+msgid "Dataset fact label"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:11
+#, python-format
+msgid "What the fact labels of its %(n)s models say together."
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:15
+msgid "Download the JSON"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:21
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:23
+msgid "Models"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:24
+msgid "Analysed"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:25
+msgid "Could not be read"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:26
+msgid "Waiting for analysis"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:37
+msgid "Least"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:37
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:61
+msgid "Median"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:37
+msgid "Most"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:37
+msgid "Total"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:40
+msgid "Features"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:41
+msgid "Leaf features"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:44
+msgid "Groups"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:65
+msgid "Total variability"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_dataset_section.html:66
+msgid "Homogeneity"
+msgstr ""
+
+#: src/splent_io/splent_feature_factlabel/templates/hooks/factlabel_panel.html:5
+msgid "FM Fact Label of the open model"
+msgstr ""
+
