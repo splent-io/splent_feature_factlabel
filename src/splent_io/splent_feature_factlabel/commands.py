@@ -1,5 +1,5 @@
-"""CLI commands contributed by splent_feature_factlabel (uvlhub's rosemary
-factlabel:* and metrics:* commands).
+"""CLI commands contributed by splent_feature_factlabel (the factlabel:*
+and metrics:* commands).
 
 Exposed under the ``feature:factlabel`` group::
 
@@ -33,7 +33,7 @@ import click
     default=5,
     show_default=True,
     type=int,
-    help="Timeout (in seconds) for each FactLabel task (kept for uvlhub's interface).",
+    help="Timeout (in seconds) for each FactLabel task (kept for compatibility).",
 )
 def generate(force, light, timeout):
     from splent_framework.db import db
@@ -80,7 +80,7 @@ def generate(force, light, timeout):
         )
 
     # One after the other, in this process: a background thread would die
-    # with the command (uvlhub enqueued them for its worker).
+    # with the command.
     count_enqueued = 0
     for hubfile in hubfiles:
         try:

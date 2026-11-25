@@ -13,7 +13,6 @@ drawing of this feature. The file carries no licence of its own; the
 fmfactlabel package is distributed under GPL-3.0-or-later, as this feature
 is.
 
-It is the file uvlhub has served since September 2025 from
-app/static/media/logos/factlabel_logo.svg, with one change: the colour
+It is the logo as it was first drawn, with one change: the colour
 profile Inkscape had linked from a local Windows path is gone. Nothing in
 the drawing used it and no viewer could load it.

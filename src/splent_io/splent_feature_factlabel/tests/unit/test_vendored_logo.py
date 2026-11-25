@@ -2,7 +2,7 @@
 
 The feature ships the logo under assets/vendor as FM Fact Label's mark, not
 as a drawing of its own, so the note that says where it comes from goes
-with it into the package. The file as uvlhub had it linked a colour profile
+with it into the package. The file as first drawn linked a colour profile
 from a Windows path on the machine it was drawn on; a shipped file points
 at nothing outside itself.
 """

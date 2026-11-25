@@ -1,7 +1,7 @@
 """Template hooks for splent_feature_factlabel.
 
-uvlhub's file workbench showed the FM Fact Label of the open model beside its
-UVL. Here it goes into the room the hubfile feature leaves for it:
+A hub's file workbench shows the FM Fact Label of the open model beside its
+UVL. It goes into the room the hubfile feature leaves for it:
 
 - hubfile.workbench.views: the Fact label, a tab beside the model's code,
   the width of the workbench, with its display options, its SVG and the

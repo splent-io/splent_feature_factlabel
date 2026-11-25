@@ -170,7 +170,7 @@ def _top(column, files, extra_filter=None) -> list[dict]:
     for hubfile, dataset, value in query.order_by(column.desc()).limit(TOP_N):
         title = dataset.ds_meta_data.title or ""
         try:
-            url = dataset.get_uvlhub_doi_path()
+            url = dataset.landing_path()
         except Exception:
             url = "#"
         rows.append(

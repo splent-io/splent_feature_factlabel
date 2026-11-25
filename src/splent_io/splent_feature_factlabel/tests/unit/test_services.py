@@ -1,4 +1,4 @@
-"""Ported from uvlhub's factlabel unit tests, plus the metrics extractor."""
+"""The fact label services, and the metrics extractor."""
 
 import pytest
 

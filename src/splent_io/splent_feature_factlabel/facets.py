@@ -18,7 +18,7 @@ def features_of(hubfile) -> int:
 
 def features_of_batch(hubfiles: list) -> list[int]:
     """features_of each of ``hubfiles``, in order, read with one query: one
-    per file took four minutes to index uvlhub.io's 16,634 files."""
+    per file took four minutes to index a hub of some 16,000 files."""
     metrics = _metrics_of([hubfile.id for hubfile in hubfiles])
     return [
         (metrics[hubfile.id].features or 0) if hubfile.id in metrics else 0

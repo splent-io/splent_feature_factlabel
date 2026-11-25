@@ -42,8 +42,8 @@ def _store(hubfile_id: int, factlabel_json: str):
 def compute_factlabel(hubfile_id: int, light_fact_label: bool = False):
     """Compute and store the fact label of a hubfile (runs in an app context).
 
-    uvlhub's worker built an app of its own for this; here the caller
-    (run_task, or a command) provides the context.
+    The caller (run_task, or a command) provides the context; no worker
+    builds an app of its own for it.
     """
     logger.info(
         f"[FACTLABEL] Starting computation for Hubfile {hubfile_id} (light={light_fact_label})"
@@ -98,9 +98,8 @@ def compute_factlabel(hubfile_id: int, light_fact_label: bool = False):
 def compute_factlabels(hubfile_id: int):
     """The full fact label (metrics included), then the light one shown.
 
-    uvlhub enqueued the two jobs one after the other on its single worker, so
-    they ran in that order and the light label is what stays stored; running
-    them in one task keeps that order without two writers racing.
+    The light label is the one that stays stored, so it is computed last;
+    running both in one task keeps that order without two writers racing.
     """
     compute_factlabel(hubfile_id)
     compute_factlabel(hubfile_id, light_fact_label=True)

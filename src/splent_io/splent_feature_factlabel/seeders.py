@@ -9,8 +9,8 @@ from splent_io.splent_feature_hubfile.models import Hubfile
 class FactlabelSeeder(BaseSeeder):
     """The fact labels of the seeded UVL models.
 
-    In uvlhub the worker computed them from the queue as the files were
-    seeded; here the seeding process does it, before it exits.
+    The seeding process computes them before it exits, not a queue's
+    worker.
     """
 
     def run(self):

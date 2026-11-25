@@ -2,8 +2,8 @@
 
 The arrows that collapse and expand a metric, and the link to the model's
 reference, were Font Awesome glyphs: private use code points, which draw
-only in that font. Metronic's stylesheet loaded it, so they went blank when
-uvlhub's shell left Metronic, and a downloaded SVG never had them. They are
+only in that font. Metronic's stylesheet loaded it, so they went blank in a
+shell without Metronic, and a downloaded SVG never had them. They are
 characters of the label's own font now.
 """
 
