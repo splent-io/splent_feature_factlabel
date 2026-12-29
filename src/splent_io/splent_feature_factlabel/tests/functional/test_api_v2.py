@@ -2,12 +2,20 @@
 ids v2 names them by, read as their dataset is, with an ETag, and
 problem+json for what is not there."""
 
+import pytest
 from splent_framework.db import db
 
 from splent_io.splent_feature_factlabel.models import HubfileMetrics
 
 PIZZA = "features\n    Pizza\n        optional\n            Cheese\n"
 PROBLEM = "application/problem+json"
+
+
+@pytest.fixture(autouse=True)
+def _api_v2(test_client):
+    """API v2 is dataset_api's, which is optional."""
+    if "dataset_api" not in test_client.application.blueprints:
+        pytest.skip("the app has no dataset_api")
 
 
 def _published_file(test_client, make_user, make_dataset, make_hubfile, doi):
