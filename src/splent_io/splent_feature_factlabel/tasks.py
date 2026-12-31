@@ -10,8 +10,11 @@ from splent_framework.tasks.isolated import IsolatedFailed
 
 from splent_io.splent_feature_factlabel.analysis import unreadable
 from splent_io.splent_feature_factlabel.models import FactLabel
+from splent_io.splent_feature_factlabel.repositories import (
+    FactLabelRepository,
+    ModelFileRepository,
+)
 from splent_io.splent_feature_factlabel.services import FactlabelService
-from splent_io.splent_feature_hubfile.models import Hubfile
 
 logger = logging.getLogger(__name__)
 
@@ -25,7 +28,8 @@ def _store(hubfile_id: int, factlabel_json: str):
     new hubfile dispatches): both find no row and both insert, and the second
     hits the primary key. The loser updates the row the winner wrote.
     """
-    factlabel = db.session.get(FactLabel, hubfile_id)
+    repository = FactLabelRepository()
+    factlabel = repository.get_by_id(hubfile_id)
     if factlabel is not None:
         factlabel.factlabel_json = factlabel_json
         db.session.commit()
@@ -35,7 +39,7 @@ def _store(hubfile_id: int, factlabel_json: str):
         db.session.commit()
     except IntegrityError:
         db.session.rollback()
-        db.session.get(FactLabel, hubfile_id).factlabel_json = factlabel_json
+        repository.get_by_id(hubfile_id).factlabel_json = factlabel_json
         db.session.commit()
 
 
@@ -49,7 +53,7 @@ def compute_factlabel(hubfile_id: int, light_fact_label: bool = False):
         f"[FACTLABEL] Starting computation for Hubfile {hubfile_id} (light={light_fact_label})"
     )
     try:
-        hubfile = db.session.get(Hubfile, hubfile_id)
+        hubfile = ModelFileRepository().get_by_id(hubfile_id)
         if not hubfile:
             logger.warning(f"[FACTLABEL] Hubfile {hubfile_id} not found")
             return

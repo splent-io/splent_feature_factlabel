@@ -17,10 +17,13 @@ from dataclasses import asdict, dataclass
 from statistics import median, quantiles, stdev
 
 from flask_babel import lazy_gettext as _l
-from sqlalchemy import case, func, select
 
-from splent_framework.db import db
-from splent_io.splent_feature_factlabel.models import FactLabel, HubfileMetrics
+from splent_io.splent_feature_factlabel.models import HubfileMetrics
+from splent_io.splent_feature_factlabel.repositories import (
+    FactLabelRepository,
+    HubfileMetricsRepository,
+    ModelFileRepository,
+)
 
 TOP_N = 10
 
@@ -142,32 +145,12 @@ def _sum(rows, attr: str) -> int:
     return sum(getattr(r, attr) or 0 for r in rows)
 
 
-def _shown_hubfiles(context):
-    """The ids of the models of the versions each lineage shows, as a
-    SELECT the queries below narrow by."""
-    from splent_io.splent_feature_hubfile.models import Hubfile
-
-    return select(Hubfile.id).where(Hubfile.dataset_id.in_(context.shown_ids or [-1]))
-
-
-def _top(column, files, extra_filter=None) -> list[dict]:
-    """The models with the most of ``column``, each named by its own name with
+def _top(metric: str, files, exact: bool = False) -> list[dict]:
+    """The models with the most of ``metric``, each named by its own name with
     its dataset's title under it, and a link to its dataset."""
-    from splent_io.splent_feature_dataset.models import DataSet
-    from splent_io.splent_feature_hubfile.models import Hubfile
-
-    query = (
-        db.session.query(Hubfile, DataSet, column)
-        .join(HubfileMetrics, HubfileMetrics.hubfile_id == Hubfile.id)
-        .join(DataSet, DataSet.id == Hubfile.dataset_id)
-        .filter(Hubfile.id.in_(files))
-        .filter(HubfileMetrics.parse_error.is_(None))
-        .filter(column.isnot(None))
-    )
-    if extra_filter is not None:
-        query = query.filter(extra_filter)
+    most = HubfileMetricsRepository().with_most(metric, files, TOP_N, exact)
     rows = []
-    for hubfile, dataset, value in query.order_by(column.desc()).limit(TOP_N):
+    for hubfile, dataset, value in most:
         title = dataset.ds_meta_data.title or ""
         try:
             url = dataset.landing_path()
@@ -191,33 +174,14 @@ def corpus(context) -> dict:
     run in Python: with <10k models that is simpler than ten aggregate
     queries, and the summaries, histograms and breakdowns share the scan.
     """
-    files = _shown_hubfiles(context)
-    total = db.session.scalar(select(func.count()).select_from(files.subquery()))
-    with_label = (
-        db.session.query(func.count(FactLabel.hubfile_id))
-        .filter(FactLabel.hubfile_id.in_(files))
-        .filter(FactLabel.factlabel_json.isnot(None))
-        .filter(FactLabel.factlabel_json != "")
-        .scalar()
-        or 0
-    )
-    metrics_total, metrics_ok, metrics_errored = (
-        db.session.query(
-            func.count(HubfileMetrics.hubfile_id),
-            func.sum(case((HubfileMetrics.parse_error.is_(None), 1), else_=0)),
-            func.sum(case((HubfileMetrics.parse_error.isnot(None), 1), else_=0)),
-        )
-        .filter(HubfileMetrics.hubfile_id.in_(files))
-        .one()
-    )
-    metrics_ok, metrics_errored = int(metrics_ok or 0), int(metrics_errored or 0)
+    model_files = ModelFileRepository()
+    metrics = HubfileMetricsRepository()
+    files = model_files.ids_in(context.shown_ids)
+    total = model_files.how_many_in(files)
+    with_label = FactLabelRepository().how_many_made(files)
+    metrics_total, metrics_ok, metrics_errored = metrics.tally(files)
 
-    rows = (
-        db.session.query(HubfileMetrics)
-        .filter(HubfileMetrics.hubfile_id.in_(files))
-        .filter(HubfileMetrics.parse_error.is_(None))
-        .all()
-    )
+    rows = metrics.read(files)
     features = [r.features for r in rows if r.features is not None]
     constraints = [
         r.cross_tree_constraints for r in rows if r.cross_tree_constraints is not None
@@ -238,7 +202,7 @@ def corpus(context) -> dict:
     return {
         "total_hubfiles": int(total),
         "hubfiles_with_factlabel": int(with_label),
-        "metrics_rows": int(metrics_total or 0),
+        "metrics_rows": metrics_total,
         "metrics_ok": metrics_ok,
         "metrics_errored": metrics_errored,
         "coverage_pct": round(metrics_ok / with_label * 100, 2) if with_label else 0.0,
@@ -275,13 +239,9 @@ def corpus(context) -> dict:
             ["Variant", _sum(rows, "variant_features")],
             ["Pure-optional", _sum(rows, "pure_optional_features")],
         ],
-        "top_by_features": _top(HubfileMetrics.features, files),
-        "top_by_constraints": _top(HubfileMetrics.cross_tree_constraints, files),
-        "top_by_configurations": _top(
-            HubfileMetrics.configurations,
-            files,
-            extra_filter=HubfileMetrics.configurations_is_upper_bound.is_(False),
-        ),
+        "top_by_features": _top("features", files),
+        "top_by_constraints": _top("cross_tree_constraints", files),
+        "top_by_configurations": _top("configurations", files, exact=True),
     }
 
 
@@ -328,24 +288,16 @@ class CorpusExport:
 
     def rows(self):
         """One dict per model of a published dataset that has a metrics row,
-        streamed via ``yield_per`` so a large corpus never sits in memory.
-        Only public datasets (dataset's access policy): the export is
-        public, and it listed the titles and the metrics of everybody's
+        streamed. Only public datasets (dataset's access policy): the export
+        is public, and it listed the titles and the metrics of everybody's
         drafts (UV-12)."""
         from splent_io.splent_feature_dataset.access import DatasetAccessPolicy
-        from splent_io.splent_feature_dataset.models import DataSet, DSMetaData
-        from splent_io.splent_feature_hubfile.models import Hubfile
 
         metric_cols = [c for c in self.columns() if c not in self.BASE_COLUMNS]
-        query = (
-            db.session.query(HubfileMetrics, Hubfile, DataSet, DSMetaData)
-            .join(Hubfile, Hubfile.id == HubfileMetrics.hubfile_id)
-            .join(DataSet, DataSet.id == Hubfile.dataset_id)
-            .join(DSMetaData, DSMetaData.id == DataSet.ds_meta_data_id)
-            .filter(DatasetAccessPolicy.listed_clause())
-            .order_by(HubfileMetrics.hubfile_id)
+        public = HubfileMetricsRepository().with_dataset(
+            DatasetAccessPolicy.listed_clause()
         )
-        for metrics, hubfile, dataset, meta in query.yield_per(500):
+        for metrics, hubfile, dataset, meta in public:
             row = {
                 "schema_version": self.SCHEMA_VERSION,
                 "hubfile_id": metrics.hubfile_id,

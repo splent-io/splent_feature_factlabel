@@ -36,21 +36,18 @@ import click
     help="Timeout (in seconds) for each FactLabel task (kept for compatibility).",
 )
 def generate(force, light, timeout):
-    from splent_framework.db import db
-
-    from splent_io.splent_feature_factlabel.models import FactLabel
+    from splent_io.splent_feature_factlabel.repositories import ModelFileRepository
+    from splent_io.splent_feature_factlabel.services import FactlabelService
     from splent_io.splent_feature_factlabel.tasks import compute_factlabel
-    from splent_io.splent_feature_hubfile.models import Hubfile
 
     if force:
         click.echo(click.style("🗑️ Deleting all existing FactLabels...", fg="cyan"))
-        updated = FactLabel.query.delete()
-        db.session.commit()
+        updated = FactlabelService().delete_all()
         click.echo(
             click.style(f"✅ Cleared FactLabels for {updated} hubfiles.", fg="yellow")
         )
 
-        hubfiles = Hubfile.query.order_by(Hubfile.size, Hubfile.id).all()
+        hubfiles = ModelFileRepository().by_size()
         click.echo(
             click.style(
                 f"🔄 Regenerating FactLabels for {len(hubfiles)} hubfiles.", fg="cyan"
@@ -60,12 +57,7 @@ def generate(force, light, timeout):
         click.echo(
             click.style("🔎 Looking for hubfiles without FactLabel...", fg="cyan")
         )
-        hubfiles = (
-            Hubfile.query.outerjoin(FactLabel, FactLabel.hubfile_id == Hubfile.id)
-            .filter((FactLabel.hubfile_id.is_(None)) | (FactLabel.factlabel_json == ""))
-            .order_by(Hubfile.size, Hubfile.id)
-            .all()
-        )
+        hubfiles = ModelFileRepository().without_label().all()
 
         if not hubfiles:
             click.echo(
@@ -102,14 +94,9 @@ def generate(force, light, timeout):
     help="Show how many hubfiles are missing FactLabels.",
 )
 def pending():
-    from splent_io.splent_feature_factlabel.models import FactLabel
-    from splent_io.splent_feature_hubfile.models import Hubfile
+    from splent_io.splent_feature_factlabel.repositories import ModelFileRepository
 
-    missing = (
-        Hubfile.query.outerjoin(FactLabel, FactLabel.hubfile_id == Hubfile.id)
-        .filter((FactLabel.hubfile_id.is_(None)) | (FactLabel.factlabel_json == ""))
-        .count()
-    )
+    missing = ModelFileRepository().without_label().count()
 
     if missing == 0:
         click.echo(
@@ -131,35 +118,18 @@ def pending():
     help="Show how many hubfiles have extracted metrics vs. pending vs. errored.",
 )
 def metrics_status():
-    from sqlalchemy import case, func
-
-    from splent_framework.db import db
     from splent_io.splent_feature_factlabel.metrics_extraction import EXTRACTOR_VERSION
-    from splent_io.splent_feature_factlabel.models import FactLabel, HubfileMetrics
-    from splent_io.splent_feature_hubfile.models import Hubfile
-
-    total = db.session.query(func.count(Hubfile.id)).scalar() or 0
-    with_factlabel = (
-        db.session.query(func.count(FactLabel.hubfile_id))
-        .filter(FactLabel.factlabel_json.isnot(None))
-        .filter(FactLabel.factlabel_json != "")
-        .scalar()
-        or 0
+    from splent_io.splent_feature_factlabel.repositories import (
+        FactLabelRepository,
+        HubfileMetricsRepository,
+        ModelFileRepository,
     )
 
-    metrics_total, metrics_ok, metrics_errored, metrics_stale = db.session.query(
-        func.count(HubfileMetrics.hubfile_id),
-        func.sum(case((HubfileMetrics.parse_error.is_(None), 1), else_=0)),
-        func.sum(case((HubfileMetrics.parse_error.isnot(None), 1), else_=0)),
-        func.sum(
-            case((HubfileMetrics.extractor_version != EXTRACTOR_VERSION, 1), else_=0)
-        ),
-    ).one()
-
-    metrics_total = metrics_total or 0
-    metrics_ok = metrics_ok or 0
-    metrics_errored = metrics_errored or 0
-    metrics_stale = metrics_stale or 0
+    metrics = HubfileMetricsRepository()
+    total = ModelFileRepository().count()
+    with_factlabel = FactLabelRepository().how_many_made()
+    metrics_total, metrics_ok, metrics_errored = metrics.tally()
+    metrics_stale = metrics.how_many_not_extracted_by(EXTRACTOR_VERSION)
     pending = with_factlabel - metrics_total
 
     click.echo(click.style("📊 Hubfile metrics status", fg="cyan", bold=True))
@@ -209,30 +179,17 @@ def metrics_backfill(force: bool, limit: int | None, batch_size: int):
         EXTRACTOR_VERSION,
         extract_metrics,
     )
-    from splent_io.splent_feature_factlabel.models import FactLabel, HubfileMetrics
+    from splent_io.splent_feature_factlabel.metrics_sync import save_metrics
+    from splent_io.splent_feature_factlabel.repositories import FactLabelRepository
 
-    base = (
-        db.session.query(FactLabel.hubfile_id, FactLabel.factlabel_json)
-        .filter(FactLabel.factlabel_json.isnot(None))
-        .filter(FactLabel.factlabel_json != "")
+    # Without --force, hubfiles with no metrics row, OR with one whose
+    # extractor_version is older than the current. Stale rows happen when
+    # EXTRACTOR_VERSION is bumped to fix an extraction bug — backfilling
+    # without --force then refreshes them automatically.
+    payloads = FactLabelRepository().payloads(
+        not_extracted_by=None if force else EXTRACTOR_VERSION, limit=limit
     )
-
-    if not force:
-        # Hubfiles with no metrics row, OR with one whose extractor_version
-        # is older than the current. Stale rows happen when EXTRACTOR_VERSION
-        # is bumped to fix an extraction bug — backfilling without --force
-        # then refreshes them automatically.
-        from sqlalchemy.orm import aliased
-
-        hm = aliased(HubfileMetrics)
-        base = base.outerjoin(hm, hm.hubfile_id == FactLabel.hubfile_id).filter(
-            (hm.hubfile_id.is_(None)) | (hm.extractor_version != EXTRACTOR_VERSION)
-        )
-
-    if limit is not None:
-        base = base.limit(limit)
-
-    total = base.count() if limit is None else min(base.count(), limit)
+    total = payloads.count()
     if total == 0:
         click.echo(
             click.style(
@@ -257,24 +214,12 @@ def metrics_backfill(force: bool, limit: int | None, batch_size: int):
     # and we need the option to rollback per-row when an INSERT fails
     # (e.g. a fact label reports a value that overflows a column). Ids are
     # small; loading 1e6 of them is still a handful of MB.
-    ids_and_payloads = base.all()
-
-    from datetime import datetime
-
-    import pytz
+    ids_and_payloads = payloads.all()
 
     for hubfile_id, raw in ids_and_payloads:
         fields = extract_metrics(raw)
         try:
-            row = db.session.get(HubfileMetrics, hubfile_id)
-            if row is None:
-                row = HubfileMetrics(hubfile_id=hubfile_id)
-                db.session.add(row)
-
-            row.extracted_at = datetime.now(pytz.utc)
-            for column, value in fields.items():
-                setattr(row, column, value)
-
+            save_metrics(hubfile_id, fields)
             db.session.flush()
         except Exception as e:
             # Keep the whole backfill going when a single hubfile's payload
@@ -284,14 +229,13 @@ def metrics_backfill(force: bool, limit: int | None, batch_size: int):
             click.echo(click.style(f"  ✖ hubfile {hubfile_id}: {e}", fg="red"))
             # Store the failure in the row so `metrics-status` counts it.
             try:
-                row = db.session.get(HubfileMetrics, hubfile_id) or HubfileMetrics(
-                    hubfile_id=hubfile_id
+                save_metrics(
+                    hubfile_id,
+                    {
+                        "extractor_version": fields.get("extractor_version", "1"),
+                        "parse_error": f"db insert failed: {e}"[:2000],
+                    },
                 )
-                if hubfile_id not in {r.hubfile_id for r in db.session.new}:
-                    db.session.add(row)
-                row.extracted_at = datetime.now(pytz.utc)
-                row.extractor_version = fields.get("extractor_version", "1")
-                row.parse_error = f"db insert failed: {e}"[:2000]
                 db.session.flush()
             except Exception:
                 db.session.rollback()

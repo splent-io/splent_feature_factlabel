@@ -3,23 +3,20 @@
 explore): the metric the full fact label materialises (HubfileMetrics)."""
 
 from flask_babel import lazy_gettext as _l
-from sqlalchemy import func
 
-from splent_framework.db import db
-
-from splent_io.splent_feature_factlabel.models import HubfileMetrics
+from splent_io.splent_feature_factlabel.repositories import HubfileMetricsRepository
 
 
 def features_of(hubfile) -> int:
     """The features of one model, 0 while its fact label is not made."""
-    metrics = HubfileMetrics.query.filter_by(hubfile_id=hubfile.id).first()
+    metrics = HubfileMetricsRepository().of_file(hubfile.id)
     return (metrics.features or 0) if metrics else 0
 
 
 def features_of_batch(hubfiles: list) -> list[int]:
     """features_of each of ``hubfiles``, in order, read with one query: one
     per file took four minutes to index a hub of some 16,000 files."""
-    metrics = _metrics_of([hubfile.id for hubfile in hubfiles])
+    metrics = HubfileMetricsRepository().by_file([hubfile.id for hubfile in hubfiles])
     return [
         (metrics[hubfile.id].features or 0) if hubfile.id in metrics else 0
         for hubfile in hubfiles
@@ -31,7 +28,9 @@ def features_in_batch(datasets: list) -> list[int]:
     files = {
         dataset.id: [hubfile.id for hubfile in dataset.files()] for dataset in datasets
     }
-    metrics = _metrics_of([i for ids in files.values() for i in ids])
+    metrics = HubfileMetricsRepository().by_file(
+        [i for ids in files.values() for i in ids]
+    )
     return [
         int(sum((metrics[i].features or 0) for i in files[dataset.id] if i in metrics))
         for dataset in datasets
@@ -43,12 +42,7 @@ def features_in(dataset) -> int:
     ids = [hubfile.id for hubfile in dataset.files()]
     if not ids:
         return 0
-    total = (
-        db.session.query(func.sum(HubfileMetrics.features))
-        .filter(HubfileMetrics.hubfile_id.in_(ids))
-        .scalar()
-    )
-    return int(total or 0)
+    return HubfileMetricsRepository().total_features(ids)
 
 
 # ── What the fact label of each model says, for the search ─────────────────
@@ -166,17 +160,9 @@ def dataset_values(models: list) -> dict:
     }
 
 
-def _metrics_of(hubfile_ids) -> dict:
-    ids = [i for i in hubfile_ids if i is not None]
-    if not ids:
-        return {}
-    rows = HubfileMetrics.query.filter(HubfileMetrics.hubfile_id.in_(ids))
-    return {row.hubfile_id: row for row in rows}
-
-
 def files_batch(hubfiles: list) -> list[dict]:
     """model_values of each file, in order."""
-    metrics = _metrics_of([hubfile.id for hubfile in hubfiles])
+    metrics = HubfileMetricsRepository().by_file([hubfile.id for hubfile in hubfiles])
     return [model_values(metrics.get(hubfile.id)) for hubfile in hubfiles]
 
 
@@ -186,7 +172,9 @@ def datasets_batch(datasets: list) -> list[dict]:
     files = {
         dataset.id: [hubfile.id for hubfile in dataset.files()] for dataset in datasets
     }
-    metrics = _metrics_of([i for ids in files.values() for i in ids])
+    metrics = HubfileMetricsRepository().by_file(
+        [i for ids in files.values() for i in ids]
+    )
     return [
         dataset_values([model_values(metrics.get(i)) for i in files[dataset.id]])
         for dataset in datasets

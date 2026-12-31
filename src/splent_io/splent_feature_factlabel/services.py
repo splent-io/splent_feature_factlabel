@@ -6,10 +6,12 @@ from typing import Any
 from bs4 import BeautifulSoup
 
 from flask import current_app
+from splent_framework.db import db
 from splent_framework.tasks.isolated import run_isolated
 
 from splent_io.splent_feature_factlabel import _flamapy_patches
 from splent_io.splent_feature_factlabel.analysis import characterize, is_unreadable
+from splent_io.splent_feature_factlabel.repositories import FactLabelRepository
 from splent_io.splent_feature_hubfile.models import Hubfile
 from splent_io.splent_feature_hubfile.repositories import HubfileViewRecordRepository
 from splent_io.splent_feature_hubfile.storage import StorageService
@@ -34,10 +36,11 @@ class InvalidFactlabel(Exception):
 
 
 class FactlabelService:
-    """Owns no entity of its own: it reads the fact label stored on a hubfile and
-    delegates view bookkeeping to the hubfile domain."""
+    """Reads the fact label stored on a hubfile and delegates view bookkeeping
+    to the hubfile domain."""
 
     def __init__(self):
+        self.repository = FactLabelRepository()
         self.view_record_repository = HubfileViewRecordRepository()
 
     @staticmethod
@@ -62,6 +65,12 @@ class FactlabelService:
         if is_unreadable(label):
             raise InvalidFactlabel("The model could not be analysed")
         return label
+
+    def delete_all(self) -> int:
+        """Delete every fact label. Answers how many there were."""
+        deleted = self.repository.delete_all()
+        db.session.commit()
+        return deleted
 
     def record_view(self, hubfile: Hubfile, user_cookie: str) -> None:
         if not self.view_record_repository.the_record_exists(hubfile, user_cookie):

@@ -20,24 +20,15 @@ import pytz
 from splent_framework.db import db
 from splent_io.splent_feature_factlabel.metrics_extraction import extract_metrics
 from splent_io.splent_feature_factlabel.models import HubfileMetrics
+from splent_io.splent_feature_factlabel.repositories import HubfileMetricsRepository
 
 logger = logging.getLogger(__name__)
 
 
-def upsert_metrics_from_payload(
-    hubfile_id: int, factlabel_json: str | Mapping[str, Any] | None
-) -> HubfileMetrics:
-    """Extract metrics from a payload and upsert the row for `hubfile_id`.
-
-    The caller owns the surrounding session/commit semantics: this function
-    flushes through SQLAlchemy but does not commit, so it can participate
-    in a wider transaction (e.g. inside `compute_factlabel`, where the
-    fact label commit has already happened — we commit here too to keep
-    the metrics row in sync).
-    """
-    fields = extract_metrics(factlabel_json)
-
-    row = db.session.get(HubfileMetrics, hubfile_id)
+def save_metrics(hubfile_id: int, fields: Mapping[str, Any]) -> HubfileMetrics:
+    """Write ``fields`` in the row for `hubfile_id`, made if there is none. The
+    caller owns the transaction."""
+    row = HubfileMetricsRepository().get_by_id(hubfile_id)
     if row is None:
         row = HubfileMetrics(hubfile_id=hubfile_id)
         db.session.add(row)
@@ -45,6 +36,14 @@ def upsert_metrics_from_payload(
     row.extracted_at = datetime.now(pytz.utc)
     for column, value in fields.items():
         setattr(row, column, value)
+    return row
 
+
+def upsert_metrics_from_payload(
+    hubfile_id: int, factlabel_json: str | Mapping[str, Any] | None
+) -> HubfileMetrics:
+    """Extract metrics from a payload, upsert the row for `hubfile_id` and
+    commit: `compute_factlabel` has committed the fact label already."""
+    row = save_metrics(hubfile_id, extract_metrics(factlabel_json))
     db.session.commit()
     return row

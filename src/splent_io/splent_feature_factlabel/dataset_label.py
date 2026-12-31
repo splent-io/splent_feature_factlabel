@@ -19,7 +19,7 @@ from __future__ import annotations
 from statistics import mean, median
 
 from splent_io.splent_feature_factlabel import facets
-from splent_io.splent_feature_factlabel.models import HubfileMetrics
+from splent_io.splent_feature_factlabel.repositories import HubfileMetricsRepository
 
 SCHEMA = "splent.factlabel.dataset/1"
 
@@ -59,12 +59,7 @@ def label_of(dataset) -> dict | None:
     """The dataset's fact label, or None when none of its models has been
     analysed yet."""
     files = list(dataset.files())
-    rows = {
-        row.hubfile_id: row
-        for row in HubfileMetrics.query.filter(
-            HubfileMetrics.hubfile_id.in_([f.id for f in files] or [-1])
-        )
-    }
+    rows = HubfileMetricsRepository().by_file(f.id for f in files)
     analysed = [
         rows[f.id] for f in files if f.id in rows and not rows[f.id].parse_error
     ]
