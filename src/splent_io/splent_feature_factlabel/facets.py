@@ -181,16 +181,16 @@ def datasets_batch(datasets: list) -> list[dict]:
     ]
 
 
+#: The last batch and what it gave. The list itself is kept: its id alone
+#: could be that of another one, once this is gone.
 _last: dict = {}
 
 
 def _once_per_batch(name, compute, items):
     """compute(items), asked once for a batch however many fields read it:
     the search asks each field for the same list of items in turn."""
-    key = (name, id(items), len(items))
-    if _last.get("key") != key:
-        _last.clear()
-        _last.update(key=key, values=compute(items))
+    if _last.get("name") != name or _last.get("items") is not items:
+        _last.update(name=name, items=items, values=compute(items))
     return _last["values"]
 
 
